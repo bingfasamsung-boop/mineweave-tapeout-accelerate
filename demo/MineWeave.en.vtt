@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.202
+One mining NFT does not have to be bought by just one person.
+
+00:00:04.392 --> 00:00:12.510
+MineWeave brings group purchases, fractional ownership and eligible hashrate to X Layer.
+
+00:00:13.500 --> 00:00:21.018
+Open Group buys and start a group purchase to discover real FAB miner asks on Firsto.
+
+00:00:21.208 --> 00:00:31.174
+The picker shows each miner, hashrate, price and expiry. The target includes venue costs and a 1% success service fee.
+
+00:00:31.364 --> 00:00:38.162
+This is the production interface. We stop before connecting a wallet; no trades or holdings are fabricated.
+
+00:00:39.152 --> 00:00:45.542
+After a successful purchase, the miner is held in contract custody and participants hold independent on-chain shares.
+
+00:00:45.732 --> 00:00:54.690
+Native FAB miners earn FAB. Actual received rewards are allocated to owners; shares can be traded or consolidated for redemption.
+
+00:00:54.880 --> 00:01:01.126
+FMM is an additional supported trading currency, not the miner's native output.
+
+00:01:02.116 --> 00:01:09.634
+My miners brings whole-miner and share conversion, income and redemption into one management flow.
+
+00:01:09.824 --> 00:01:18.758
+Native FAB uses FAB-H. BSC-backed vouchers use X-BEM-H. Assets and redemption inventory remain separate.
+
+00:01:18.948 --> 00:01:26.538
+FAB-H uses eligible base hashrate. Personal boosts do not mint extra tokens, and returns are not fixed.
+
+00:01:27.528 --> 00:01:36.582
+Hashrate trading supports buy and sell orders. Rights lending provides agreed repayment and collateral-return flows.
+
+00:01:36.772 --> 00:01:46.138
+Automatic lending against FAB, FMM and similar tokens still requires qualified pricing and risk parameters.
+
+00:01:47.128 --> 00:01:57.094
+Event-period additions include native X Layer adapters, atomic Firsto group buys and named hashrate pools, with source and addresses published.
+
+00:01:57.284 --> 00:02:07.370
+Isolated EVM tests execute deposits, share conversion, trades, loan repayment and redemption, plus refunds and duplicate-purchase rejection.
+
+00:02:07.560 --> 00:02:14.598
+These are reproducible tests, not customer mainnet trades or an independent security audit.
+
+00:02:15.588 --> 00:02:24.714
+Our first users are mining communities and group-buy organizers, reached through holders, Firsto discovery and community partnerships.
+
+00:02:24.904 --> 00:02:34.630
+Successful purchases generate a service fee; share and hashrate management bring repeat use. We do not invent traction or revenue.
+
+00:02:35.620 --> 00:02:40.690
+MineWeave connects whole-miner supply to community ownership.
+
+00:02:40.880 --> 00:02:46.910
+Explore the live app, this demo, the source and on-chain evidence.
