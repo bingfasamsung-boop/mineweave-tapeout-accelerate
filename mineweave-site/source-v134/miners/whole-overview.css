@@ -1,0 +1,6 @@
+/* The whole-miner overview reuses the share overview, with read-only controls. */
+.mainnet-ui[data-workspace="customer"] .whole-overview .holdings-stat{grid-template-columns:1fr 1fr}
+.mainnet-ui[data-workspace="customer"] .whole-overview .portfolio-scope{white-space:nowrap}
+.mainnet-ui[data-workspace="customer"] .whole-overview[aria-busy="true"]>.btn{opacity:.75;cursor:wait}
+.mainnet-ui[data-workspace="customer"] .whole-overview~.section-bar>[data-action="ownedRefresh"]{display:none}
+@media(max-width:540px){.mainnet-ui[data-workspace="customer"] .whole-overview .holdings-stat{padding-top:6px!important;padding-bottom:4px!important}.mainnet-ui[data-workspace="customer"] .whole-overview .distribution-stat{line-height:1.7}.mainnet-ui[data-workspace="customer"] .whole-overview .distribution-stat summary{min-height:28px;padding-block:6px}.mainnet-ui[data-workspace="customer"] .whole-overview>.btn{margin-top:5px}}

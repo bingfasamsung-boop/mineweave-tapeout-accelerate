@@ -1,0 +1,149 @@
+--- a/fresh-v2/MinerShareExchangeV3.sol
++++ b/fresh-v2/MinerShareExchangeV3.sol
+@@ -44,6 +44,15 @@
+     mapping(uint256 => Bid) public bids;
+     mapping(address => mapping(address => uint256)) public credit;
+     mapping(address => uint256) public totalLiability;
++    // FMM buy orders reserve finite allowances. The maker retains the actual tokens and any IGNIX distribution until a fill.
++    mapping(address => uint256) public fmmReserved;
++    function fmmWalletBids() external pure returns(bool){return true;}
++    function _reserveFmm(address maker,uint256 amount) private {
++        uint256 required=fmmReserved[maker]+amount;
++        require(msg.value==0 && settlementToken.balanceOf(maker)>=required &&
++            settlementToken.allowance(maker,address(this))>=required,"FMM_BUDGET_UNAVAILABLE");
++        fmmReserved[maker]=required;
++    }
+     event Listed(uint256 indexed order,address indexed seller,uint256 indexed series,address asset,uint256 quantity,uint256 unitPrice,uint64 deadline);
+     event Filled(uint256 indexed order,address indexed buyer,uint256 quantity,uint256 gross,uint256 buyerFee,uint256 sellerFee);
+     event Cancelled(uint256 indexed order);
+@@ -141,7 +150,9 @@
+     function createBid(uint256 series,uint256 quantity,address asset,uint96 unitPrice,uint64 deadline) external payable nonReentrant returns(uint256 id){
+         (,,uint256 total,,)=shares.seriesInfo(series);
+         require(tradeable(series)&&allowedAsset(asset)&&quantity>0&&quantity+shares.balanceOf(msg.sender,series)<=total&&deadline>block.timestamp&&deadline<=block.timestamp+30 days,"BAD_BID");
+-        uint256 funding=bidFunding(quantity,unitPrice);_take(asset,msg.sender,funding);
++        uint256 funding=bidFunding(quantity,unitPrice);
++        if(asset==address(settlementToken)) _reserveFmm(msg.sender,funding);
++        else _take(asset,msg.sender,funding);
+         id=nextBid++;bids[id]=Bid(msg.sender,asset,series,quantity,unitPrice,deadline,funding,false);
+         emit BidCreated(id,msg.sender,series,asset,quantity,unitPrice,funding,deadline);
+     }
+@@ -151,6 +162,10 @@
+         require(shares.balanceOf(b.buyer,b.series)+quantity<=total&&shares.balanceOf(msg.sender,b.series)>=quantity,"BID_OR_HOLDING_LIMIT");
+         Quote memory q=saleQuote(b.series,msg.sender,quantity,b.unitPrice);require(b.escrow>=q.payment,"BID_ESCROW_LOW");
+         b.remaining-=quantity;b.escrow-=q.payment;
++        if(b.asset==address(settlementToken)){
++            fmmReserved[b.buyer]-=q.payment;
++            _take(b.asset,b.buyer,q.payment);
++        }
+         shares.safeTransferFrom(msg.sender,b.buyer,b.series,quantity,"");
+         _pay(b.asset,msg.sender,q.sellerReceives,2,id);_pay(b.asset,treasury,q.buyerFee+q.sellerFee,3,id);
+         emit BidAccepted(id,msg.sender,quantity,q.gross,q.buyerFee,q.sellerFee);
+@@ -160,7 +175,9 @@
+     function closeExpiredBid(uint256 id) external nonReentrant{require(!bids[id].closed&&bids[id].buyer!=address(0)&&block.timestamp>=bids[id].deadline,"BID_NOT_EXPIRED");_closeBid(id);}
+     function _closeBid(uint256 id) internal{
+         Bid storage b=bids[id];uint256 amount=b.escrow;b.escrow=0;b.closed=true;
+-        _pay(b.asset,b.buyer,amount,4,id);emit BidClosed(id,b.buyer,amount);
++        if(b.asset==address(settlementToken))fmmReserved[b.buyer]-=amount;
++        else _pay(b.asset,b.buyer,amount,4,id);
++        emit BidClosed(id,b.buyer,amount);
+     }
+     function _take(address asset,address payer,uint256 amount) internal{
+         require(allowedAsset(asset),"ASSET_NOT_ALLOWED");
+@@ -174,6 +191,7 @@
+         bool delivered;
+         if(asset==address(0)){(delivered,)=recipient.call{value:amount,gas:NATIVE_PAYOUT_GAS}("");}
+         else{try this.deliverToken{gas:TOKEN_PAYOUT_GAS}(asset,recipient,amount){delivered=true;}catch{}}
++        if(asset==address(settlementToken))require(delivered,"FMM_DELIVERY_FAILED");
+         if(delivered){credit[asset][recipient]-=amount;totalLiability[asset]-=amount;}
+         emit SettlementPayment(kind,refId,recipient,asset,amount,delivered);
+     }
+--- a/spot-exchange/HSpotMarket.sol
++++ b/spot-exchange/HSpotMarket.sol
+@@ -31,7 +31,7 @@
+     address public constant quoteToken = address(bytes20(hex"5fdcd2c722df3e42702a2de13384fe02c32ceeee"));
+     address public immutable treasury;
+ 
+-    enum Status { Missing, Open, Filled, Cancelled, Expired, StaleEpoch, UnavailableH, Dust, SelfTradePrevented }
++    enum Status { Missing, Open, Filled, Cancelled, Expired, StaleEpoch, UnavailableH, Dust, SelfTradePrevented, UnavailableFMM }
+     struct Order {
+         address maker;
+         address asset;
+@@ -65,6 +65,17 @@
+     mapping(address => mapping(bool => Book)) public books;
+     mapping(address => uint256) public reservedH;
+     mapping(address => uint256) public totalEscrow;
++    mapping(address => uint256) public fmmReserved;
++    function fmmWalletBids() external pure returns(bool){return true;}
++    function _hasFmm(address maker,uint256 required) private view returns(bool){
++        return IERC20(quoteToken).balanceOf(maker)>=required && IERC20(quoteToken).allowance(maker,address(this))>=required;
++    }
++    function _pullFmm(address maker,uint256 cost) private {
++        IERC20 token=IERC20(quoteToken);
++        uint256 beforeBalance=token.balanceOf(address(this));
++        token.safeTransferFrom(maker,address(this),cost);
++        if(token.balanceOf(address(this))-beforeBalance!=cost)revert ExactPayment();
++    }
+     mapping(address => mapping(address => uint256)) public credits;
+     mapping(address => uint256) public totalCredits;
+     mapping(address => uint256) public tradeCount;
+@@ -147,6 +158,7 @@
+     function _pay(address asset, address recipient, uint256 amount) private {
+         if (amount == 0) return;
+         if (!_send(asset,recipient,amount)) {
++            if(asset==quoteToken)revert ExactPayment();
+             credits[recipient][asset] += amount; totalCredits[asset] += amount;
+             emit CreditRecorded(recipient,asset,amount);
+         }
+@@ -155,7 +167,8 @@
+         Order storage o = orders[id]; uint256 remaining = o.quantity - o.filled;
+         _unlink(id); o.status = status;
+         uint256 refund;
+-        if (o.bid) { refund=o.escrow; o.escrow=0; totalEscrow[o.asset]-=refund; }
++        if(o.bid && o.asset==quoteToken){fmmReserved[o.maker]-=o.escrow;o.escrow=0;}
++        else if (o.bid) { refund=o.escrow; o.escrow=0; totalEscrow[o.asset]-=refund; }
+         else reservedH[o.maker] -= remaining;
+         emit Closed(id,status,remaining,refund);
+         if (refund != 0) _pay(o.asset,o.maker,refund);
+@@ -166,6 +179,7 @@
+         if (o.epoch != epoch) return Status.StaleEpoch;
+         uint256 remaining = o.quantity-o.filled;
+         if (Math.mulDiv(remaining,o.price,UNIT)<MIN_GROSS) return Status.Dust;
++        if(o.bid && o.asset==quoteToken && !_hasFmm(o.maker,o.escrow))return Status.UnavailableFMM;
+         if (!o.bid && (h.balanceOf(o.maker)<remaining || h.allowance(o.maker,address(this))<remaining)) return Status.UnavailableH;
+         return Status.Open;
+     }
+@@ -173,7 +187,9 @@
+         uint256 gross = Math.mulDiv(bid.quantity-bid.filled,bid.price,UNIT);
+         uint256 needed = gross + (bid.grossPaid+gross)/200 - bid.feePaid;
+         if (bid.escrow > needed) {
+-            uint256 refund=bid.escrow-needed; bid.escrow=needed; totalEscrow[bid.asset]-=refund;
++            uint256 refund=bid.escrow-needed; bid.escrow=needed;
++            if(bid.asset==quoteToken){fmmReserved[bid.maker]-=refund;return;}
++            totalEscrow[bid.asset]-=refund;
+             _pay(bid.asset,bid.maker,refund);
+         }
+     }
+@@ -191,7 +207,9 @@
+         if (bid.escrow<cost) revert ExactPayment();
+         bid.filled+=q; ask.filled+=q; bid.grossPaid+=gross; ask.grossPaid+=gross;
+         bid.feePaid+=buyerFee; ask.feePaid+=sellerFee; bid.escrow-=cost;
+-        totalEscrow[bid.asset]-=cost; reservedH[ask.maker]-=q;
++        if(bid.asset==quoteToken){fmmReserved[bid.maker]-=cost;_pullFmm(bid.maker,cost);}
++        else totalEscrow[bid.asset]-=cost;
++        reservedH[ask.maker]-=q;
+         // Existing H checkpoints income for the ORIGINAL seller before moving H.
+         uint256 beforeSeller=h.balanceOf(ask.maker);uint256 beforeBuyer=h.balanceOf(bid.maker);
+         IERC20(address(h)).safeTransferFrom(ask.maker,bid.maker,q);
+@@ -227,7 +245,11 @@
+         if(quantity==0||quantity>MAX_H||price==0||price>type(uint128).max||expiry<=block.timestamp||expiry>block.timestamp+90 days||Math.mulDiv(quantity,price,UNIT)<MIN_GROSS)revert BadOrder();
+         if(maximumMatches==0||maximumMatches>MAX_MATCHES)revert BadBound();
+         uint256 escrow;
+-        if(bid){uint256 gross=Math.mulDiv(quantity,price,UNIT);escrow=gross+gross/200;_collect(asset,escrow);totalEscrow[asset]+=escrow;}
++        if(bid){uint256 gross=Math.mulDiv(quantity,price,UNIT);escrow=gross+gross/200;if(asset==quoteToken){
++                uint256 required=fmmReserved[msg.sender]+escrow;
++                if(msg.value!=0 || !_hasFmm(msg.sender,required))revert ExactPayment();
++                fmmReserved[msg.sender]=required;
++            }else{_collect(asset,escrow);totalEscrow[asset]+=escrow;}}
+         else {
+             if(msg.value!=0)revert ExactPayment();
+             uint256 needed=reservedH[msg.sender]+quantity;

@@ -1,0 +1,88 @@
+/* Shared MineWeave navigation, typography, artwork and component skins are loaded
+   from the same versioned stylesheet as BSC. These rules cover X Layer controls. */
+.mainnet-ui[data-workspace="customer"] .safety-banner .family-switch {
+  display: inline-flex; flex: none; gap: 2px; margin-inline-start: auto;
+  padding: 2px; border: 1px solid #dbe8fa; border-radius: 8px; background: #ecf4ff;
+}
+.family-switch button {
+  padding: 3px 9px; min-height: 24px; border: 0; border-radius: 6px; background: transparent;
+  color: #496c99; font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.4;
+}
+.family-switch button[aria-pressed="true"] { color: #095dcc; background: white; box-shadow: 0 1px 4px #183c6920; }
+.xl-chain-mark { display: grid; place-items: center; height: 20px; width: 20px; border-radius: 50%; color: white; background: #162839; font-weight: 750; }
+#portfolio-home, #feed-home { display: none; }
+@media(min-width:1024px) { .sidebar .brand { min-height: 80px; } }
+#collateral-field { margin: 8px 0 14px; }
+#collateral-field label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 650; color: #426088; }
+#loan-collateral { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #d6e5f7; border-radius: 12px; font: inherit; color: var(--ink); background: white; }
+#feedback-home:has(#business-output:not(:empty)) { margin: 0 0 14px; }
+#business-output:not(:empty), #release-state:not(:empty) { padding: 12px 15px; color: #33587b; background: #f2f7ff; border: 1px solid #d8e7f9; border-radius: 12px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+#release-state button, #business-output button { margin-inline-start: 6px; }
+#review-approval:empty, #action-note:empty, #release-state:empty, #business-output:empty { display: none; }
+.xl-portfolio { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.xl-portfolio .card, .xl-query-side { min-width: 0; }
+.xl-query-side { display: grid; gap: 14px; }
+.xl-portfolio h2 { margin: 0 0 14px; }
+.xl-portfolio label, #recover-operation label, .actions-pane label, #business-fields label { display: block; font-weight: 650; font-size: 13px; color: #426088; margin: 8px 0; }
+.xl-portfolio .entry, #recover-operation .entry { display: flex; align-items: center; gap: 8px; }
+.xl-portfolio :is(input,select), #recover-operation input, .actions-pane select, #business-fields :is(input,select) {
+  width: 100%; min-width: 0; min-height: 46px; padding: 10px 13px; border: 1px solid #d6e5f7;
+  border-radius: 12px; color: var(--ink); background: #fff; font-size: 15px; font-family: inherit;
+}
+.xl-portfolio .entry button { flex-shrink: 0; }
+.xl-portfolio :is(button,.links a), #release-state button, #recover-operation button, #business-output button {
+  border: 1px solid #d2e4fb; border-radius: 11px; padding: 9px 14px; color: #145abf; background: #fff; font: inherit; font-size: 13px; font-weight: 650;
+}
+.xl-portfolio .primary { background: #0b65fa; color: white; }
+.table-wrap { overflow-x: auto; }
+.xl-portfolio table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.xl-portfolio :is(th,td) { border-bottom: 1px solid #e1ebf7; padding: 10px 2px; text-align: start; overflow-wrap: anywhere; }
+.xl-portfolio td:nth-child(2), .xl-portfolio th:nth-child(2) { text-align: end; font-variant-numeric: tabular-nums; }
+.xl-portfolio td:last-child { padding-inline-start: 5px; text-align:end; }
+.xl-portfolio .asset-caption { display: block; color: var(--muted); font-size: 11px; }
+.xl-portfolio .links { display: grid; gap: 5px; }
+.xl-portfolio .links a { display: flex; justify-content: space-between; }
+.query-status { font-size: 12px; color: var(--muted); margin-block: 8px; overflow-wrap: anywhere; }
+.xl-dialog { box-sizing: border-box; width: min(650px,calc(100vw - 32px)); max-width: none; max-height: min(86dvh,830px); padding: 0; border: 1px solid #d5e5fa; border-radius: 24px; color: var(--ink); background: #fff; overflow: hidden; }
+.xl-dialog[open] { display: flex; flex-direction: column; }
+.xl-dialog::backdrop { background: #142e5270; backdrop-filter: blur(2px); }
+.xl-dialog .dialog-top { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 12px; padding: 18px 25px; border-bottom: 1px solid #e1ecfb; background: linear-gradient(105deg,#fff,#f0f7ff); }
+.xl-dialog .dialog-top h2 { margin: 0; }
+.xl-dialog .dialog-top .icon-button { font-size: 23px; font-weight: 500; line-height: 1; }
+.xl-dialog .dialog-top :is(h2,.icon-button) { z-index: 1; }
+.xl-dialog #desk-footer[hidden] { display: none; }
+.xl-dialog-scroll { padding: 18px 25px; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.xl-dialog .dialog-buttons { flex: none; padding: 14px 25px; display: flex; gap: 10px; border-top: 1px solid #e2ebf9; }
+.xl-dialog .dialog-buttons button { flex: 1; }
+#business-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 13px; }
+#business-fields > :only-child { grid-column: 1/-1; }
+#business-fields > :is(.xl-loan-amounts,.xl-loan-title,#collateral-field) { grid-column: 1 / -1; }
+.xl-loan-amounts { display: grid; grid-template-columns: minmax(0,1fr) minmax(96px,.4fr); gap: 12px; align-items: end; padding: 12px 14px 16px; border: 1px solid #d9e8fb; border-radius: 16px; background: #f5f9ff; }
+.xl-loan-amounts > strong { padding-block: 12px; color: #415a7e; }
+#business-fields .xl-loan-amounts #trade-principal { min-height: 54px; font-size: 22px; font-weight: 700; }
+#desk-dialog #business-fields .xl-loan-title { margin: 15px 0 1px; padding-bottom: 10px; border-bottom: 1px solid #dfebfa; font-size: 14px; color: #164d91; }
+#business-fields #collateral-field { margin-block: 0 4px; }
+#action-note, #review-approval { color: #557196; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+#review-lines { margin: 0; }
+#review-lines div { display: flex; align-items: baseline; gap: 15px; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e3ebf7; font-size: 13px; line-height: 1.65; }
+#review-lines dt { color: var(--muted); }
+#review-lines dd { margin: 0; max-width: 70%; text-align: end; overflow-wrap: anywhere; font-weight: 650; }
+#desk-dialog h3 { margin: 6px 0; font-size: 16px; }
+#desk-dialog[data-single="true"] #action-title { display: none; }
+#action-list { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 12px 18px; }
+#action-list button { border-radius: 9px; padding: 8px 12px; background: #f1f6fe; color: #557298; }
+#action-list button[aria-pressed="true"] { background: #e1eeff; color: #065ccc; }
+#wallet-options { display: grid; gap: 9px; }
+#wallet-options button, #wallet-options a { border-radius: 10px; padding: 12px; background: #edf5ff; color: #1259ad; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media(max-width:800px) {
+  .mainnet-ui[data-workspace="customer"] .topbar .actor-picker #network { width: 80px; min-width: 80px; padding-inline: 6px 15px; }
+  .xl-network-full { display: none; }
+  .xl-portfolio { grid-template-columns: minmax(0,1fr); }
+  .family-switch button { min-height: 23px; padding: 2px 7px; font-size: 10px; }
+  .xl-dialog { max-height: 89dvh; border-radius: 19px; }
+  .xl-dialog .dialog-top,.xl-dialog-scroll,.xl-dialog .dialog-buttons { padding: 15px 17px; }
+}
+@media(max-width:480px) {
+  #business-fields { grid-template-columns: minmax(0,1fr); }
+}

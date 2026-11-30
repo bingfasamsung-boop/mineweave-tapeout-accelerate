@@ -1,0 +1,25 @@
+/* BSC terminal components use their original stylesheet. Mobile keyboard order
+   starts with the ticket; desktop places the same nodes beside book and chart. */
+.mainnet-ui #spot-view [hidden] { display: none !important; }
+.mainnet-ui #spot-view :is(.hs-book, .hs-chart, .hs-ticket) { min-width: 0; }
+.mainnet-ui #spot-view .hs-quantity-label label { margin: 0; font: inherit; color: inherit; }
+.mainnet-ui #spot-view .hs-field .hs-input { width: 100%; }
+.mainnet-ui #spot-view .hs-input input { min-width: 0; }
+.mainnet-ui #spot-view .xspot-book-pager { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.mainnet-ui #spot-view .xspot-book-pager button {
+  padding: 3px 7px; min-height: 28px; border: 1px solid #d3e4fd; border-radius: 6px;
+  background: #f9fcff; color: #367bda; font-size: 10px;
+}
+@media (min-width: 1101px) {
+  .mainnet-ui #spot-view .hs-workspace > .hs-book { grid-column: 1; grid-row: 1; }
+  .mainnet-ui #spot-view .hs-workspace > .hs-chart { grid-column: 2; grid-row: 1; }
+  .mainnet-ui #spot-view .hs-workspace > .hs-ticket { grid-column: 3; grid-row: 1; }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  .mainnet-ui #spot-view .hs-workspace > .hs-book { grid-column: 1; grid-row: 1; }
+  .mainnet-ui #spot-view .hs-workspace > .hs-ticket { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 600px) {
+  .mainnet-ui #spot-view .hs-orders-head { flex-wrap: wrap; }
+  .mainnet-ui #spot-view .hs-orders-head > div { gap: clamp(8px, 3vw, 18px); flex-wrap: wrap; }
+}

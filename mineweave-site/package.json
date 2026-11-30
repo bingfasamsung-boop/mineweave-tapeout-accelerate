@@ -1,0 +1,9 @@
+{
+  "name": "mineweave-standalone",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test --test-concurrency=1 scripts/*.test.cjs"
+  }
+}

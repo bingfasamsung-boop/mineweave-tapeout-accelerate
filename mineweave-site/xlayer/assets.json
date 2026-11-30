@@ -1,0 +1,81 @@
+{
+  "schema": "mineweave-xlayer-assets-v1",
+  "chainId": 196,
+  "nativeCurrency": { "symbol": "OKB", "decimals": 18 },
+  "rpcUrls": ["https://rpc.xlayer.tech", "https://xlayerrpc.okx.com"],
+  "assets": {
+    "fab": {
+      "symbol": "FAB",
+      "address": "0x72F349B1Eee7833B26f8C81a8410775A4e231ed2",
+      "standard": "ERC20",
+      "decimals": 8,
+      "balanceMethod": "balanceOf(address)",
+      "runtimeHash": "0x9ba3170347ad6b67f432a438fb99eac2af88599b09d6ab6b1848c1e8462e5471"
+    },
+    "fmm": {
+      "symbol": "FMM",
+      "address": "0x5fdcd2c722df3e42702a2de13384fe02c32ceeee",
+      "standard": "ERC20",
+      "decimals": 18,
+      "balanceMethod": "balanceOf(address)",
+      "runtimeHash": "0xe4a9dfa056a271c2bab97dd1b2968f0f7364b654f79ebc4d11b50f96ebe75dec",
+      "tax": { "taxBuyBps": 100, "taxSellBps": 100, "settlementBasis": "measured-recipient-balance-delta" }
+    },
+    "bem": {
+      "symbol": "BEM",
+      "address": "0x60e62Efa9405d6873C5deaBD4E6CC91c25363952",
+      "standard": "ERC20",
+      "decimals": 8,
+      "balanceMethod": "balanceOf(address)"
+    },
+    "fabMiner": {
+      "symbol": "CPU",
+      "name": "FAB-Genisis",
+      "address": "0x87BFCa3494Aa228fF589ab9B642143A5e8c8F9a6",
+      "standard": "ERC721",
+      "balanceMethod": "balanceOf(address)",
+      "enumerable": false,
+      "nativeChainId": 196
+    },
+    "rigVoucher": {
+      "symbol": "RIG",
+      "name": "TapeOut Rig",
+      "address": "0x9cfc959cd42B2e1d39a0d850c528210E818AE520",
+      "standard": "ERC721",
+      "balanceMethod": "balanceOf(address)",
+      "enumerable": true,
+      "sourceChainId": 56,
+      "implementation": "0x66fb7d52c4931b48776d9019f88f7f58fb0d85e1",
+      "implementationHash": "0x975b6b5bde5fa9c47db9d317563855d775953631fc1f976141229c83a75a3b69"
+    }
+  },
+  "contracts": {
+    "podMining": "0x4F6A2312D80753BdAFd35DDB1Bf4BB14C43F8265",
+    "podLens": "0xE566F9F6F20C19e2AfbD0BB9028A2517d55Bf5F5",
+    "ignixManager": "0x96b51c57e5346d0c0198899243cf851d1e23c309",
+    "fmmFabPair": "0xb24b0075c6f13132182596e907318a1463d95a30",
+    "fmmTaxVault": "0x1469706322fdf50ebbd4f349d3dabb38dfbfc710",
+    "fmmMiningFarm": "0x82afE1Ad9064C10D4c2Bb562d93e6CF2965DCFa0",
+    "fmmMiningRewards": "0x60237d39e8A753719a09D3b36E57ee5A97399Cb7"
+  },
+  "sourceChain": {
+    "chainId": 56,
+    "rpcUrls": ["https://bsc-rpc.publicnode.com", "https://bsc-dataseed.bnbchain.org"],
+    "rigVault": "0x48D43345656f0f9510dC3c06CBa99dFf597617C2",
+    "tapeOut": "0xb1024b89886B9a34Aa4ff5F31C411D708b20a14C",
+    "behemoth": "0x1F5Cb4aeaE1807Bf60c3b9C0D8aDBCC14e91f12C",
+    "mining": "0x7E2E0DC66a3bD9103E69b766afA62d9f7b697b46",
+    "lens": "0x2243Eaf4Dd308AeA7E243C06d7b95265a90b0134"
+  },
+  "officialSources": {
+    "fabMining": "https://fabx.tech/en/pod",
+    "fabProtocol": "https://fabx.tech/en/about",
+    "ignixTokenTypes": "https://ignix.bot/docs/developers/token-types",
+    "ignixAddresses": "https://ignix.bot/docs/developers/addresses",
+    "fmmLaunch": "https://api.ignix.bot/v1/launches/0x5fdcd2c722df3e42702a2de13384fe02c32ceeee",
+    "fmmProject": "https://ignix.bot/launch?token=0x5fdcd2c722df3e42702a2de13384fe02c32ceeee",
+    "fmmFarm": "https://api.ignix.bot/v1/mining/vaults/0x5fdcd2c722df3e42702a2de13384fe02c32ceeee",
+    "ignixVaultTypes": "https://ignix.bot/docs/vault-templates",
+    "tapeoutApp": "https://tapeout.net/app/"
+  }
+}

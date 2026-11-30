@@ -1,0 +1,6 @@
+/* Keep the asset source and quote currency fully visible in the same selector. */
+.mainnet-ui #spot-view .hs-pair > div { flex: 1; min-width: 0; }
+.mainnet-ui #spot-view .hs-pair select { width: 220px; max-width: 100%; }
+@media (max-width: 600px) {
+  .mainnet-ui #spot-view .hs-pair select { width: 100%; font-size: 14px; }
+}

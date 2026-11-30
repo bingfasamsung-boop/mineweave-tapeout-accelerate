@@ -1,0 +1,11 @@
+/* Presentation-only conversion directions. Original asset actions keep their handlers. */
+.mainnet-ui .id-conversion-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:480px}
+.mainnet-ui .id-conversion-actions .btn{justify-content:center;min-height:44px;margin:0;white-space:nowrap}
+.mainnet-ui .id-conversion-actions [data-hn-action="inventoryKind"]{border:1px solid #c8dcfb;border-radius:12px;background:#f7faff;color:#3069ac;box-shadow:none}
+.mainnet-ui .id-conversion-actions [data-hn-action="inventoryKind"][aria-pressed="true"]{border-color:#1267f1;background:#eaf3ff;color:#075dea;box-shadow:0 0 0 1px #1267f1}
+.mainnet-ui .id-conversion-actions [data-hn-action="inventoryKind"]:hover:not(:disabled){background:#eaf3ff;border-color:#77aafa}
+.mainnet-ui .id-conversion-actions .btn:focus-visible{outline:3px solid #77adff;outline-offset:3px}
+.mainnet-ui .id-conversion-actions .btn:disabled{opacity:.5;cursor:wait}
+.id-inventory-panel[hidden]{display:none}
+@media(max-width:720px){.mainnet-ui .hn-toolbar:has(.id-conversion-actions){align-items:stretch;flex-direction:column;gap:16px}.mainnet-ui .id-conversion-actions{width:100%;max-width:none;gap:8px}.mainnet-ui .id-conversion-actions .btn{min-width:0;padding:10px 8px;font-size:12px;gap:6px}.mainnet-ui .id-conversion-actions .btn svg{width:17px;height:17px;flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.mainnet-ui .id-conversion-actions .btn{transition:none}}

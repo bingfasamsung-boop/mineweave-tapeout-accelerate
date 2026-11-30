@@ -1,0 +1,107 @@
+{
+  "checkedAt": "2026-11-29T12:13:53.362Z",
+  "chainId": 196,
+  "symbols": {
+    "bsc": "H",
+    "fab": "FAB-H",
+    "rig": "X-BEM-H"
+  },
+  "records": {
+    "fab": [
+      {
+        "step": "hashpool",
+        "block": 76900360,
+        "address": "0x1e7b7f9A73dC0636c46Ef0C40D175292311a3Ad3",
+        "txHash": "0xa71b658184868a7ecee2560c3b032e77af6279a5e798f947969633dbb35b0108"
+      },
+      {
+        "step": "bindBridge",
+        "block": 76900539,
+        "address": "0x1e7b7f9A73dC0636c46Ef0C40D175292311a3Ad3",
+        "txHash": "0xf4c4ffe23bc130c25660e09b624971bdccdc3b03c6ea08453d12bb17cebcf25a"
+      },
+      {
+        "step": "spot",
+        "block": 77184692,
+        "address": "0x60a0455FDc2D4444714E3734746df5e9391873dF",
+        "txHash": "0x9b56f15687b8832ff72dda431c66f12331abd1c6f85b15c88460eb2573abfb93"
+      },
+      {
+        "step": "hLoan",
+        "block": 77184727,
+        "address": "0x4da9479AC25eBCB212c78223C63782D986C8E2bB",
+        "txHash": "0x0d383788be295210b36297f3e749beb1c43cded196d7a794410c2449eda0dd0e"
+      }
+    ],
+    "rig": [
+      {
+        "step": "hashpool",
+        "block": 77184895,
+        "address": "0x23622d74EE05B0B533F2A679D7b097cE8B14868e",
+        "txHash": "0xe6863079c6457a3debc15004624d938fe230f12877b56ae2873a462597173556"
+      },
+      {
+        "step": "bindBridge",
+        "block": 77185047,
+        "address": "0x23622d74EE05B0B533F2A679D7b097cE8B14868e",
+        "txHash": "0xfd59e339176e1542b83c3454273e7a81abe10ddd5a000af6d3848ceab73bffee"
+      },
+      {
+        "step": "spot",
+        "block": 77185077,
+        "address": "0x7D13c27f19AD7bA54421B5A085d50A50A99c51A7",
+        "txHash": "0xf63849da9aa7363449372c685ca46bfb149a88a59fb08caf38f73317cf568908"
+      },
+      {
+        "step": "hLoan",
+        "block": 77185163,
+        "address": "0x7B1Bae4c2Ad1185FBEFF8eEC6dC387c1481e2216",
+        "txHash": "0xaf23b3e758a89cf4c1b2bceb8f8ab484f0a4452bc8479cab91ebde184ecfe008"
+      }
+    ]
+  },
+  "selected": {
+    "fab": {
+      "bridge": {
+        "address": "0x6E655048a54D0584e5244a2D231F8A9169dEFCFb",
+        "runtimeHash": "0xd91584fffa1927e08ad77b6f8c4a1275aaab81a6596ce521af196d54bc635b60"
+      },
+      "hashpool": {
+        "address": "0x1e7b7f9A73dC0636c46Ef0C40D175292311a3Ad3",
+        "runtimeHash": "0x88dc47547726c6c60139d2787d3342e964ebb931d853e59e2147baf88921cad6"
+      },
+      "spot": {
+        "address": "0x60a0455FDc2D4444714E3734746df5e9391873dF",
+        "runtimeHash": "0xa9d162c19ff41219f1cf78ad85995bfed6236db9d1107774e7f054809a3d9ecf"
+      },
+      "hLending": {
+        "address": "0x4da9479AC25eBCB212c78223C63782D986C8E2bB",
+        "runtimeHash": "0xce5df27d4b2b31464e87c142cb078e01343fc94579627087bddc4dc80336861e"
+      }
+    },
+    "rig": {
+      "bridge": {
+        "address": "0x0C639Aff8FDed003e731f9cB7D75988313EE8569",
+        "runtimeHash": "0x6191d80ad79bdec765401ba37e625d4b7141127f7042a8fb4b2fd427614405d4"
+      },
+      "hashpool": {
+        "address": "0x23622d74EE05B0B533F2A679D7b097cE8B14868e",
+        "runtimeHash": "0x2a38ae25357706fe70af04b539481610f37ef1830966826208954d51a775845b"
+      },
+      "spot": {
+        "address": "0x7D13c27f19AD7bA54421B5A085d50A50A99c51A7",
+        "runtimeHash": "0x523d67a2583a20150672ba8e0a58fcaa555aadeb0b4f2e68eb8650c754782d58"
+      },
+      "hLending": {
+        "address": "0x7B1Bae4c2Ad1185FBEFF8eEC6dC387c1481e2216",
+        "runtimeHash": "0xa95b996c36b21d24ce36dafb2023164070576d0be7ef3583913083b3b2292414"
+      }
+    }
+  },
+  "bscChanged": false,
+  "publicTransactions": 0,
+  "verifiedOwnerTransactions": 8,
+  "verificationMode": "read-only",
+  "frontendRelease": "mw23-d03dbe962afa",
+  "publicFilesVerifiedHTTPS": 116
+}

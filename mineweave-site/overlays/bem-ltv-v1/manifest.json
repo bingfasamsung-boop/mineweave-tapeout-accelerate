@@ -1,0 +1,32 @@
+{
+  "schema": "mineweave-reviewed-bem-ltv-overlay-v1",
+  "scope": "requestLoan BEM collateral and USDT principal only",
+  "bps": 6000,
+  "files": {
+    "bem-ltv-read.js": {
+      "sha256": "000625cb479a23e190e39c0bbd377f11dbf08cdb5a48f5fca1988e1ea11a7431",
+      "bytes": 6922,
+      "source": "tapeflow-site-source/dev/miner-coop/web-mainnet-release/bem-ltv-read.js"
+    },
+    "bem-ltv-form.js": {
+      "sha256": "51ea20308e4a1bc8e30e163f54ec1e9f5a94055b59663a658d49a3a368f4e5b6",
+      "bytes": 6864,
+      "source": "tapeflow-site-source/dev/miner-coop/web-mainnet-release/bem-ltv-form.js"
+    },
+    "bem-ltv-transform.cjs": {
+      "sha256": "17a6a027d76b4dc11eaa454fc1585809dbd7deba2f463ca67a28d61d93a1c97c",
+      "bytes": 1022,
+      "source": "tapeflow-site-source/dev/miner-coop/web-mainnet-release/bem-ltv-transform.cjs"
+    },
+    "upstream-tests/test-bem-ltv-read.cjs": {
+      "sha256": "32e5e18b7066d6868b7b00a9b65d3176f4b07e35ec170a57e26db24245c432fd",
+      "bytes": 12138,
+      "source": "tapeflow-site-source/dev/miner-coop/web-mainnet-release/test-bem-ltv-read.cjs"
+    },
+    "upstream-tests/test-bem-ltv-form.cjs": {
+      "sha256": "9f744cf15ecc1750e73372d9a710f1495e264198a19bf3c12a1dea30758ccd22",
+      "bytes": 10449,
+      "source": "tapeflow-site-source/dev/miner-coop/web-mainnet-release/test-bem-ltv-form.cjs"
+    }
+  }
+}

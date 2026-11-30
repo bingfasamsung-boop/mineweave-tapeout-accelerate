@@ -1,0 +1,133 @@
+{
+  "schema": "mineweave-xlayer-asset-evidence-v1",
+  "observedAt": "2026-11-22T12:38:58.248Z",
+  "xlayer": {
+    "chainId": 196,
+    "url": "https://xlayerrpc.okx.com",
+    "block": 76581987,
+    "hash": "0x1b483cd12cc0cf391e7f9016da3471e498473d7e0024d31d3b116269819d6aca",
+    "timestamp": 1795351023,
+    "result": {
+      "tokens": {
+        "fab": {
+          "name": "FAB",
+          "symbol": "FAB",
+          "codeHash": "0x9ba3170347ad6b67f432a438fb99eac2af88599b09d6ab6b1848c1e8462e5471",
+          "decimals": 8
+        },
+        "fmm": {
+          "name": "FAB Mining Machine",
+          "symbol": "FMM",
+          "codeHash": "0xe4a9dfa056a271c2bab97dd1b2968f0f7364b654f79ebc4d11b50f96ebe75dec",
+          "decimals": 18
+        },
+        "bem": {
+          "name": "BEM",
+          "symbol": "BEM",
+          "codeHash": "0xa5cf939c36147adb96885cd1cb73c6baf88490f175e91bb04a30d3600cc520b1",
+          "decimals": 8
+        },
+        "fabMiner": {
+          "name": "FAB-Genisis",
+          "symbol": "CPU",
+          "codeHash": "0x57aa306fd0be97087da3534e03398f5ff4efd533b5be4e45a405ce86fa6717d5",
+          "erc721": true,
+          "enumerable": false
+        },
+        "rigVoucher": {
+          "name": "TapeOut Rig",
+          "symbol": "RIG",
+          "codeHash": "0xfff0f6bb398f5305fdea6efee09eb923f6110f89dce4f238ebeca03498ab8f71",
+          "erc721": true,
+          "enumerable": true
+        }
+      },
+      "fabMiner": {
+        "id": "1",
+        "owner": "0xE934F23aF3B9beBB599f8e165bcF8C20198E0Ed2",
+        "mining": "0x4F6A2312D80753BdAFd35DDB1Bf4BB14C43F8265",
+        "rewardToken": "0x72F349B1Eee7833B26f8C81a8410775A4e231ed2",
+        "key": "0x359b6e66c7f8af2f3fe2a70590becd5f73a1b49a5cead972d10043329ec7123a",
+        "status": "1",
+        "taskId": "2",
+        "verifiedWeight": "1800",
+        "referencesEligible": true,
+        "pendingFabUnits": "1282671"
+      },
+      "rigVoucher": {
+        "id": "1",
+        "implementation": "0x66FB7d52C4931B48776D9019f88F7f58fB0d85E1",
+        "owner": "0x571d447f4f24688eC35Ccf07f1D6993655F6aF15",
+        "payee": "0x571d447f4f24688eC35Ccf07f1D6993655F6aF15",
+        "sourceCollection": "0xb1024b89886B9a34Aa4ff5F31C411D708b20a14C",
+        "sourceTokenId": "12400",
+        "syncedAt": "1791293470",
+        "power": "2",
+        "quoteRedeemWei": "17377455260777358"
+      },
+      "fmmFarm": {
+        "creator": "0xb39474B3E9869D4ECb1ccB710dDb0898172f258C",
+        "managerVault": "0x1469706322fdf50EBBD4F349D3DABB38dfbfc710",
+        "managerPair": "0xb24b0075C6F13132182596e907318A1463D95A30",
+        "token0": "0x5FdcD2c722df3E42702a2dE13384Fe02c32CEeee",
+        "token1": "0x72F349B1Eee7833B26f8C81a8410775A4e231ed2",
+        "tracker": "0x60237d39e8A753719a09D3b36E57ee5A97399Cb7",
+        "farm": "0x82afE1Ad9064C10D4c2Bb562d93e6CF2965DCFa0",
+        "rewards": "0x60237d39e8A753719a09D3b36E57ee5A97399Cb7",
+        "buyBps": "100",
+        "sellBps": "100",
+        "creatorBps": "0",
+        "platformFeeBps": "1000",
+        "totalFundedOkbWei": "31083978558326706804",
+        "vaultShares": "31083978558326706804",
+        "totalFarmShares": "41540800351571841355",
+        "notifiedFabUnits": "38140500894",
+        "claimedFabUnits": "5259107383"
+      },
+      "fmmExecutedTrades": [
+        {
+          "side": "buy",
+          "hash": "0xb5ed1d507dad5dbed9de297cd861981622e8f020a5e921d576399c17ce2649de",
+          "block": 76581009,
+          "blockHash": "0xcd62d9b46531b574d9dd2a423c7699257a5cf50a827d199d9e7e5ee856b31271",
+          "gross": "318620483075362322857805",
+          "fee": "3186204830753623228578",
+          "received": "315434278244608699629227",
+          "recipientBalanceDelta": "315434278244608699629227"
+        },
+        {
+          "side": "sell",
+          "hash": "0x8746c083d8a3d1cd46fbd7d4343d636887185c099a23c96a9dc7762b57fcab52",
+          "block": 76581148,
+          "blockHash": "0x6cd5064f5e3a21f608986acfbecbde48bf379802396e9e89c19bbc7b15c34980",
+          "gross": "1000000000000000000000000",
+          "fee": "10000000000000000000000",
+          "received": "990000000000000000000000",
+          "recipientBalanceDelta": "990000000000000000000000"
+        }
+      ],
+      "fmmMiningPayout": {
+        "hash": "0xfa7c35b80fa868177993240418474f8ae9172ad491a99d27a567d03e505f1f41",
+        "block": 76579043,
+        "blockHash": "0x8701c295583c682e123b38ddd78359e657952047a66f0cc500dae368e8bf9093",
+        "asset": "0x72F349B1Eee7833B26f8C81a8410775A4e231ed2",
+        "rewardContract": "0x60237d39e8A753719a09D3b36E57ee5A97399Cb7",
+        "receivedFabUnits": "8497978"
+      }
+    }
+  },
+  "bsc": {
+    "chainId": 56,
+    "url": "https://bsc-rpc.publicnode.com",
+    "block": 135080283,
+    "hash": "0x4828d5f24b4fb1b4942324c6ab47f3167066b05cd90ef54327d41452f7487f7b",
+    "timestamp": 1795351033,
+    "result": {
+      "sourceCollection": "0xb1024b89886B9a34Aa4ff5F31C411D708b20a14C",
+      "sourceTokenId": "12400",
+      "sourceOwner": "0xaD37bEdEBF213C3Cd9CC0ce52457ABa04e6F72df",
+      "custodyCell": "0xaD37bEdEBF213C3Cd9CC0ce52457ABa04e6F72df",
+      "cellImplementation": "0x126Add4Cb19aa055E2CcEBbA72ebdE5927195eE8"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/* Only the additional per-share estimate; existing prices and actions stay intact. */
+.mainnet-ui .campaign-price-grid .campaign-daily{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:3px 9px;border:0;padding:0;margin:7px 0 0;line-height:1.6}
+.mainnet-ui .campaign-price-grid .campaign-daily>span{color:#627ba2;font-size:11px}
+.mainnet-ui .campaign-price-grid .campaign-daily>b{display:block;font-size:13px;font-weight:650;letter-spacing:0;line-height:1.6;margin:0;overflow-wrap:anywhere;text-align:left;color:#214b7b}
+.mainnet-ui .campaign-daily .token-symbol{white-space:nowrap}
+@media(max-width:800px){.mainnet-ui .campaign-price-grid .campaign-daily{display:block}.mainnet-ui .campaign-price-grid .campaign-daily>span{display:block}.mainnet-ui .campaign-price-grid .campaign-daily>b{font-size:11px;line-height:1.65}}
+/* Trading estimates use total issued parts, never the quantity left for sale. */
+.mainnet-ui .market-card .market-daily{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border:0;padding:0;margin:10px 0 16px;line-height:1.7}
+.mainnet-ui .market-card .market-daily>span{flex:0 1 auto;color:#627ba2;font-size:11px}
+.mainnet-ui .market-card .market-daily>b{max-width:100%;font-size:13px;font-weight:650;color:#214b7b;line-height:1.7;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mainnet-ui .market-daily .token-symbol{white-space:nowrap}
+@media(max-width:800px){.mainnet-ui .market-card .market-daily{gap:3px 8px;margin:9px 0 13px}.mainnet-ui .market-card .market-daily>b{font-size:12px}}

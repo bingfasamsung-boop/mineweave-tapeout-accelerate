@@ -1,0 +1,13 @@
+node_modules/
+mineweave-site/dist/
+**/cache/
+**/.runtime/
+**/node_modules/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.sqlite*

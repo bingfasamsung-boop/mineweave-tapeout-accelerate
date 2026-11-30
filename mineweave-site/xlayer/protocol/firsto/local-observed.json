@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-30T10:42:08.347Z",
+  "chain": "isolated 196",
+  "completedVenueTypes": [
+    "0x55E48ac091223D65f1e02E5BFec5E5D7b33401C2",
+    "0xA6F35d13b6E899770C94F11A0Ab8AFb0dD69188f",
+    "0x2811e23c93197f7fc8e8b8df5b43e91579abbde2"
+  ],
+  "existingLedgerSharesDistributed": true,
+  "existingVaultOwnershipChecked": true,
+  "overpaymentAndTargetMismatchRejected": true,
+  "cancelledAskRefunded": true,
+  "voluntaryExitRefunded": true,
+  "duplicatePurchaseRejected": true,
+  "merkleTamperingRejected": true,
+  "platformFeeBps": 100,
+  "publicTransactions": 0
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://rpc.xlayer.tech https://xlayerrpc.okx.com; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'self'">
+<title>拼好矿 · X Layer</title>
+<meta name="description" content="在 X Layer 交易矿机份额和算力，参与拼单，管理矿机和借贷。">
+<link rel="canonical" href="https://mineweave.store/xlayer/">
+<link rel="icon" href="/miners/pinhaokuang-share-icon-v1.png">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="/miners/startup.css">
+<link rel="stylesheet" href="/xlayer/site.css">
+<link rel="stylesheet" href="/xlayer/desks-view.css">
+<link rel="stylesheet" href="/xlayer/spot-view.css">
+<script src="/miners/first-paint.js"></script>
+<script src="/miners/hashrate-labels.js" defer></script>
+<script src="/miners/ethers.js" defer></script>
+<script src="/miners/wallet-session.js" defer></script>
+<script src="/xlayer/xlayer.js" defer></script>
+<script src="/xlayer/business/abi.js" defer></script>
+<script src="/xlayer/business/catalog.js" defer></script>
+<script src="/xlayer/business/operations.js" defer></script>
+<script src="/xlayer/business/loan-catalog.js" defer></script>
+<script src="/xlayer/business/loan-operations.js" defer></script>
+<script src="/xlayer/firsto-core.js" defer></script>
+<script src="/xlayer/firsto.js" defer></script>
+<script src="/xlayer/firsto-abi.js" defer></script>
+<script src="/xlayer/business/business.js" defer></script>
+<script src="/xlayer/market-views.js" defer></script>
+<script src="/xlayer/market-data.js" defer></script>
+<script src="/miners/hashpool-amount.js" defer></script>
+<script src="/xlayer/desks-view.js" defer></script>
+<script src="/xlayer/spot-view.js" defer></script>
+<script src="/xlayer/workspace.js" defer></script>
+</head>
+<body class="mainnet-ui" data-workspace="customer">
+<a class="skip-link" href="#content">跳到主要内容</a>
+<div class="app-shell">
+<aside class="sidebar">
+    <a class="brand" href="/xlayer/#market"><img src="/miners/pinhaokuang-bem-icon-v3.webp" alt=""><span><span id="brand-name">拼好矿</span><small>MineWeave · 按份持有矿机</small></span></a>
+    <p class="nav-caption">矿机合伙</p>
+    <nav class="main-nav" aria-label="主要导航">
+      <a href="#market"><span data-icon="market" aria-hidden="true" class="tf-nav-art"><svg class="tf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="market"><path d="m3 9 9-6 9 6-9 6-9-6Z"/><path d="m3 14 9 6 9-6M3 19l9 6 9-6" transform="translate(0 -2)"/></svg></span>份额交易</a>
+      <a href="#campaigns"><span data-icon="campaign" aria-hidden="true" class="tf-nav-art"><svg class="tf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="campaign"><rect x="8" y="3" width="8" height="8" rx="2"/><path d="M12 11v4M5 15h14M5 15v3m14-3v3"/><rect x="2" y="18" width="6" height="4" rx="1.5"/><rect x="16" y="18" width="6" height="4" rx="1.5"/></svg></span>拼单广场</a>
+      <a href="#my"><span data-icon="miner" aria-hidden="true" class="tf-nav-art"><svg class="tf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="miner"><rect x="6" y="6" width="12" height="12" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg></span>我的矿机</a>
+      <a href="#p2p"><img src="/miners/p2p-icon.webp" class="hp-nav-art" alt="">P2P 借贷</a>
+      <a href="#hashpool"><img src="/miners/hashpool-icon.webp" class="hp-nav-art" alt="">算力交易</a>
+    </nav>
+    <div class="sidebar-bottom"><a class="btn secondary" href="https://tapeflow.world/" target="_blank" rel="noopener noreferrer">TapeFlow 生态</a><div class="chain-badge"><span class="xl-chain-mark" aria-hidden="true">X</span><div><span id="chain-name">X Layer 主网</span><small id="chain-note">网络费用使用 OKB</small></div></div><div class="local-environment"><span data-icon="info" aria-hidden="true"><svg class="tf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="info"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></span>X Layer · 链上结果可核验</div></div>
+  </aside>
+<div class="workspace">
+<header class="topbar"><a class="mobile-brand" href="/xlayer/#market" aria-label="拼好矿 MineWeave 首页"><img src="/miners/pinhaokuang-bem-icon-v3.webp" width="28" height="28" alt=""><span>拼好矿</span></a><div class="header-title"><strong id="page-title"><span data-fp-title="market">份额交易</span><span data-fp-title="campaigns">拼单广场</span><span data-fp-title="my">我的矿机</span><span data-fp-title="p2p">P2P 借贷</span><span data-fp-title="hashpool">算力交易</span><span data-fp-title="earnings">矿机收益记录</span><span data-fp-title="trades">份额交易查询</span></strong><small>矿机合伙 · X Layer</small></div><div class="header-controls"><span class="local-chip mainnet-chip">真实资产</span><label class="actor-picker"><span>网络</span><select id="network" aria-label="网络"><option value="56">BSC</option><option value="196" selected>X Layer</option></select></label><button class="btn" id="connect">连接钱包</button><details class="wallet"><summary aria-label="查看钱包与余额"><span data-icon="wallet" aria-hidden="true"><svg class="tf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-glyph="wallet"><path d="M4 7V5a2 2 0 0 1 2-2h12v4M4 7h16v14H6a2 2 0 0 1-2-2V7Z"/><path d="M20 11h-5v6h5M17 14h.01"/></svg></span><strong id="wallet-address">未连接</strong><span class="wallet-chevron" aria-hidden="true">⌄</span></summary><div class="wallet-balances"><span>钱包余额</span><span id="native-balance" title="完整余额在读取后显示">— OKB</span><span id="reward-balance">— FAB</span><small>仅显示余额；交易仍需在钱包确认。</small><span class="bsc"><a href="/?chain=56#market">切换到 BSC</a></span></div></details></div></header>
+<div class="safety-banner"><span class="live-marker">X Layer 主网</span><p><span class="xl-network-full">X Layer 真实资产 · 交易需钱包确认，</span>网络费使用 OKB。</p>
+<div class="family-switch" role="group" aria-label="矿机系列"><button type="button" data-family="fab" aria-pressed="true">FAB 矿机</button><button type="button" data-family="rig" aria-pressed="false">BEM 凭证</button></div></div>
+<main id="content" tabindex="-1">
+<!-- X Layer uses the shared route-specific first paint. -->
+<section id="business-desk" aria-label="矿机业务">
+<div id="feedback-home"><div id="transaction-feedback"><div id="business-output" role="status" aria-live="polite"></div><form id="recover-operation" hidden><label for="wallet-hash">钱包里的交易哈希</label><div class="entry"><input id="wallet-hash" autocomplete="off" spellcheck="false" required pattern="0x[0-9a-fA-F]{64}"><button type="submit">核验原交易</button></div></form></div></div>
+<div class="wl-trade-head heading" hidden><h1 id="page-heading"><span class="coin-logo" aria-hidden="true"></span><span id="heading-label">算力交易</span></h1><p id="page-description">选择交易对，买卖 FAB-H 算力。</p></div>
+<div id="x-desk-view"><div id="desks-view"></div></div>
+<div id="spot-view" class="hs-root" hidden></div>
+<div id="portfolio-home"><div class="xl-portfolio" id="portfolio" hidden><div class="card portfolio"><h2>查询持仓</h2>
+<form id="lookup"><label for="address">钱包地址</label><div class="entry"><input id="address" name="address" spellcheck="false" autocomplete="off" placeholder="输入 0x 开头的钱包地址" required><button class="primary" type="submit">查询</button></div></form>
+<div class="query-status"><span id="result-status" role="status">输入地址或连接钱包查看持仓。</span><button id="use-wallet" type="button" class="text-button" hidden>查看我的钱包</button></div>
+<div class="table-wrap"><table><thead><tr><th>资产</th><th>钱包持有</th><th><span class="sr">合约详情</span></th></tr></thead><tbody id="balances"></tbody></table></div>
+</div><div class="xl-query-side">
+<section class="card"><h2>矿机编号查询</h2><form id="nft-form"><label for="collection">资产类型</label><select id="collection" name="collection"><option value="fabMiner">FAB 原生矿机</option><option value="rigVoucher">RigVoucher 凭证</option></select><label for="token-id">编号</label><div class="entry"><input id="token-id" name="token" inputmode="numeric" pattern="[0-9]+" maxlength="78" placeholder="输入编号" required><button type="submit">查询</button></div></form><div id="nft-result" role="status" class="query-status"></div></section>
+<section class="card"><h2>项目入口</h2><div id="official" class="links"></div></section>
+</div></div>
+</div>
+<div id="feed-home"><section id="market-feed" class="market-feed" aria-label="链上市场" hidden><div class="feed-controls"><select id="feed-mode" aria-label="查看类别"></select><select id="feed-token" aria-label="交易对"></select><button type="button" id="feed-refresh">刷新</button></div><p id="feed-status" role="status"></p><div id="feed-rows"></div><div id="feed-pages"><button type="button" id="feed-back">上一页</button><button type="button" id="feed-next">下一页</button></div></section></div>
+</section>
+</main>
+<footer><p>拼好矿 · MineWeave · 按份持有，共享矿机实际产出</p><details class="footer-details"><summary>了解规则与风险</summary><p>FAB 矿机的实际收益以 FAB 分配。BEM 矿机凭证的收益以跨链到账为准。交易、抵押和赎回按所选系列的链上条件执行。</p></details></footer>
+</div></div>
+<dialog id="desk-dialog" class="xl-dialog" aria-labelledby="desk-title">
+<div class="dialog-top"><h2 id="desk-title">矿机管理</h2><button type="button" id="desk-close" class="icon-button" aria-label="关闭"><svg class="tf-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="xl-dialog-scroll"><div class="actions-pane" hidden><label for="action-group">操作分类</label><select id="action-group" aria-label="操作分类"></select><div id="action-list" aria-label="操作"></div></div>
+<div id="desk-work"><h3 id="action-title"></h3><p id="action-note"></p><div id="collateral-field" hidden><label for="loan-collateral">选择抵押物</label><select id="loan-collateral"></select></div><p id="release-state" role="status"></p>
+<form id="business-form" hidden><div id="business-fields"></div></form><div id="editor-feedback"></div></div></div>
+<div id="desk-footer" class="dialog-buttons" hidden><button id="desk-back" type="button" class="btn secondary">返回</button><button type="submit" form="business-form" id="business-next" class="btn primary">下一步：核对条款</button></div>
+</dialog>
+<dialog id="business-review" class="xl-dialog" aria-labelledby="review-title"><div class="dialog-top"><h2 id="review-title">核对操作</h2><button type="button" id="review-close" class="icon-button" aria-label="关闭"><svg class="tf-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="xl-dialog-scroll"><dl id="review-lines"></dl><p id="review-approval"></p></div><div class="dialog-buttons"><button type="button" id="review-back" class="btn secondary">返回</button><button type="button" class="btn primary" id="review-submit">去钱包确认</button></div></dialog>
+<dialog id="wallet-dialog" class="xl-dialog" aria-labelledby="wallet-title"><div class="dialog-top"><h2 id="wallet-title">连接钱包</h2><button id="close-wallet" class="icon-button" aria-label="关闭" type="button"><svg class="tf-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="wallet-options" class="xl-dialog-scroll"></div></dialog>
+</body></html>

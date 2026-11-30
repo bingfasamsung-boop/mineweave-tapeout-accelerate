@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "chainId": 196,
+  "families": {
+    "fab": {
+      "status": "verified",
+      "contracts": {
+        "adapter": {
+          "address": "0x25844970632c683c8B561f34c01e35d03eF6347A",
+          "runtimeHash": "0x6efa35b4dd84cc5fda21e1ca26d6ba7846e6a7d93fa6f06d1d75d30a8a74b8ba"
+        },
+        "factory": {
+          "address": "0xf84dc59927b25Cc1A5CDEF51398DFC95ce4153ac",
+          "runtimeHash": "0x6bcc94c899c41509f62cefd48df8777d279475463b08be9e241bb64d21bd3ba7"
+        },
+        "rescue": {
+          "address": "0x16EA2F379D9Ed7F4ccEb8A3ABa915953ecc8F9f3",
+          "runtimeHash": "0x637d62eb74d99522097d35aae87f4dd657e1417877b299b35f42d2f109f0c17e"
+        },
+        "exchange": {
+          "address": "0x27b9E729DFac3702e6D22e180799cA107b591946",
+          "runtimeHash": "0x694a9114b27d8112732c54ef2caabfb11e7970bc4983fb420593dacee49b9724"
+        },
+        "shares": {
+          "address": "0xFc37c5fF4d75A191Fb76A2f18a51E799CC0951d5",
+          "runtimeHash": "0x4c71b49f77126adf4d7df776c73d239af63d35d82e5aa58bf385a4b8f38340bf"
+        },
+        "whole": {
+          "address": "0x3c92131E8c2Ade7E9a737B494F145d136F66dCFD",
+          "runtimeHash": "0x921931f99d60d0bdcf5915c72dc9fbf83b18e639c3ab2c525fffdf3187a6812d"
+        },
+        "campaigns": {
+          "address": "0xd6159Caa4Df8429E0376Ff0103FAa47161d2C34e",
+          "runtimeHash": "0xaede5a5e708af06bd63eacd4c92d8916da1c1de9d0f2214cd18708c6d2245a8f"
+        },
+        "bridge": {
+          "address": "0x6E655048a54D0584e5244a2D231F8A9169dEFCFb",
+          "runtimeHash": "0xd91584fffa1927e08ad77b6f8c4a1275aaab81a6596ce521af196d54bc635b60"
+        },
+        "hashpool": {
+          "address": "0x1e7b7f9A73dC0636c46Ef0C40D175292311a3Ad3",
+          "runtimeHash": "0x88dc47547726c6c60139d2787d3342e964ebb931d853e59e2147baf88921cad6"
+        },
+        "spot": {
+          "address": "0x60a0455FDc2D4444714E3734746df5e9391873dF",
+          "runtimeHash": "0xa9d162c19ff41219f1cf78ad85995bfed6236db9d1107774e7f054809a3d9ecf"
+        },
+        "minerLoanAdapter": {
+          "address": "0x64A4FB9B95752aaCa013E0F1f033d199C64BCEC8",
+          "runtimeHash": "0x65c1f981e8d7a72750de19c6b16b3a499037966b52da2930cbca11b317608b88"
+        },
+        "minerLending": {
+          "address": "0xEECcf577a948E385466b38ab199Dbd4BbD0f4BbC",
+          "runtimeHash": "0x1ab84659da3bb8e76c8d008014bda735bb0cd587fa55da46ff966eba8ac93dc1"
+        },
+        "hLending": {
+          "address": "0x4da9479AC25eBCB212c78223C63782D986C8E2bB",
+          "runtimeHash": "0xce5df27d4b2b31464e87c142cb078e01343fc94579627087bddc4dc80336861e"
+        },
+        "firstoBook": {
+          "address": "0x2aD2b82bF766b569A8352b69fCaAa52fd4c785C3",
+          "runtimeHash": "0xcf6f921a8a210549ae9319707d8ee050a471ceadc7f8c14ee9b55df104a32de0"
+        },
+        "firstoCampaigns": {
+          "address": "0xC27b157d5433e6b98188D7459aE00b97deAc4348",
+          "runtimeHash": "0xc4e0452e45c695364735b4fa0fe223d70122a254a366950c961e680ed6ab0905"
+        }
+      },
+      "fmmWalletBids": true
+    },
+    "rig": {
+      "status": "deployed",
+      "trading": "perAsset",
+      "contracts": {
+        "adapter": {
+          "address": "0x261C008C110a275c1eE2CE39cBfD9Cc4fDBa0E1E",
+          "runtimeHash": "0x1e372e9345b6ed786bac3eeacc749e9676cdc75ea011b10e1f494924226e4d6d"
+        },
+        "factory": {
+          "address": "0xbac1c8c0C01Aeb7a91f53491B673A2c0a4728261",
+          "runtimeHash": "0x1a914034b433be588ba825c9f3918539a42c1a42d4c8cd4629e008af328c3593"
+        },
+        "rescue": {
+          "address": "0x48dd7012b8DFB8040650b315bFD18431f98B0F30",
+          "runtimeHash": "0xd87284f90fbd3a0edb7c1a19f11110eda109fe64a28c72a6c075391799e5d83d"
+        },
+        "exchange": {
+          "address": "0x2E248205C8a0f2eedf72752DEfEc3a427c249954",
+          "runtimeHash": "0x359a251fc5fd72273abf3dc5f80146c0cae1095aad60cb1e0dfc9276b42e2e07"
+        },
+        "shares": {
+          "address": "0xC8Bbf714dde309EC5cdF546414Cef5cD23cAa68a",
+          "runtimeHash": "0x6e0f3c92454236e7a25c47e3f29d65198037a3cf9fb2ebb6a3e36038aa902bec"
+        },
+        "spot": {
+          "address": "0x7D13c27f19AD7bA54421B5A085d50A50A99c51A7",
+          "runtimeHash": "0x523d67a2583a20150672ba8e0a58fcaa555aadeb0b4f2e68eb8650c754782d58"
+        },
+        "minerLoanAdapter": {
+          "address": "0x2DC45C6B1B68f5E2cb3F1B5f3842E22F617aEE02",
+          "runtimeHash": "0x53ed73de157a91e9e749336df26ad30f2db9433e5e27641219d5c171ec01e40a"
+        },
+        "minerLending": {
+          "address": "0xcD0f82Deb815b958D9b2c6641920b33e02e833A4",
+          "runtimeHash": "0xb72fb02d1cfc51cef3d53bed387e1dc96014af9b34176fcee5858a6e2b722531"
+        },
+        "hLending": {
+          "address": "0x7B1Bae4c2Ad1185FBEFF8eEC6dC387c1481e2216",
+          "runtimeHash": "0xa95b996c36b21d24ce36dafb2023164070576d0be7ef3583913083b3b2292414"
+        },
+        "whole": {
+          "address": "0x3b6Ac2b9a45bC85ceaB33f081C09aA67c326E62B",
+          "runtimeHash": "0x50089696e68c91c9356016a0f6f17c41274732ebda28714e72a7d7ccd5e75849"
+        },
+        "campaigns": {
+          "address": "0x71923Bd28173A946FFa7dBa16d75eF93444fB0A3",
+          "runtimeHash": "0x0d24ceeeaee2a3253df81cf2a134359dd1ede5bf4701a973b5d10c58d086f839"
+        },
+        "hashSource": {
+          "address": "0xAD72553C2f65D565E6451964d76Fa5c6f2999B94",
+          "runtimeHash": "0xc8ef6b8d09962b96bc1252aeb20298faa0489f33149c2491b10ccebaf59f96bb"
+        },
+        "bridge": {
+          "address": "0x0C639Aff8FDed003e731f9cB7D75988313EE8569",
+          "runtimeHash": "0x6191d80ad79bdec765401ba37e625d4b7141127f7042a8fb4b2fd427614405d4"
+        },
+        "hashpool": {
+          "address": "0x23622d74EE05B0B533F2A679D7b097cE8B14868e",
+          "runtimeHash": "0x2a38ae25357706fe70af04b539481610f37ef1830966826208954d51a775845b"
+        }
+      }
+    }
+  },
+  "walletSymbolsEnabled": true
+}

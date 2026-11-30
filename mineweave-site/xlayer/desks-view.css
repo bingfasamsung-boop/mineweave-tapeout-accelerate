@@ -1,0 +1,86 @@
+#desks-view { min-width: 0; }
+#desks-view [hidden] { display: none !important; }
+#desks-view .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#desks-view .xd-empty { grid-column: 1/-1; width: 100%; }
+#desks-view .xd-empty img { display: block; margin: 0 auto 12px; object-fit: contain; }
+#desks-view .xd-rule-copy { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+#desks-view .xd-rule-copy strong { overflow-wrap: anywhere; }
+#desks-view .market-search { min-width: 0; }
+#desks-view .market-search input { max-width: 100%; }
+#desks-view .wl-head-actions, #desks-view .wl-balance-actions, #desks-view .xd-pager { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#desks-view .xd-assets-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 16px 0 20px; }
+#desks-view .xd-assets-toolbar .asset-tabs, #desks-view .xd-assets-toolbar .actions { margin: 0; }
+#desks-view .xd-assets-toolbar .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#desks-view .xd-pager { margin-block: 18px; justify-content: center; }
+#desks-view .wl-asset-tools { display: flex; justify-content: flex-end; margin: 16px 0; }
+#desks-view .xd-h-token { width: 20px; height: 20px; vertical-align: -2px; }
+#desks-view .wl-balance-actions { justify-content: flex-start; margin-top: 8px; }
+#desks-view .wl-balance-actions .btn { padding: 7px 13px; min-height: 34px; }
+#desks-view .hn-p2p-batch-note, #desks-view #feed-status { margin: 9px 0 12px; font-size: 12px; line-height: 1.65; color: var(--muted,#657e9f); }
+#desks-view .hn-p2p-shortcuts [aria-pressed="true"] { border-color: #a8ceff; background-color: #f1f7ff; color: #065de7; }
+#desks-view #market-feed { min-width: 0; margin: 16px 0; }
+#desks-view #market-feed:has(#feed-rows:empty) #feed-status { min-height: 160px; display: grid; place-content: center; gap: 12px; text-align: center; padding: 18px; border: 1px solid #d9e8fa; border-radius: 18px; background: white; }
+#desks-view #market-feed:has(#feed-rows:empty) #feed-status::before { content: ""; margin: auto; width: 49px; height: 49px; background: center/contain no-repeat url("/miners/pinhaokuang-share-icon-v1.png"); }
+#desks-view .btn .tf-icon { width: 16px; height: 16px; flex: none; }
+#desks-view #feed-rows, #desks-view .my-assets-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,305px),1fr)); gap: 16px; }
+#desks-view :is(#feed-rows,.my-assets-grid) > * { min-width: 0; }
+#desks-view .feed-controls, #desks-view #feed-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#desks-view #feed-pages { justify-content: center; margin-top: 16px; }
+#desks-view #feed-pages:has(button:disabled + button:disabled) { display: none; }
+#desks-view :is(.feed-controls,#feed-pages) :is(select,button), #desks-view #feed-rows > div > button {
+  max-width: 100%; padding: 9px 13px; color: #234978; font-family: inherit; line-height: 1.5;
+  font-size: 13px; font-weight: 600; border: 1px solid #d3e4fa; border-radius: 11px; background: #fff;
+}
+#desks-view .feed-controls select:has(option:only-child) { display: none; }
+#desks-view :is(.feed-controls,#feed-pages) button:disabled { opacity: .48; }
+#desks-view #feed-rows > div { padding: 18px; background: #fff; border: 1px solid #d9e8fa; border-radius: 18px; overflow-wrap: anywhere; }
+#desks-view #feed-rows > div:only-child:not(:has(button)) { grid-column: 1/-1; }
+#desks-view .campaign-card progress { width: 100%; height: 8px; border: 0; border-radius: 10px; accent-color: #0b6bf5; }
+#desks-view #portfolio { padding-top: 14px; }
+#desks-view .market-card .actions, #desks-view .campaign-card .actions, #desks-view .hn-card .hn-actions { flex-wrap: wrap; }
+#desks-view .xd-management .id-conversion-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+#desks-view .xd-reference-value { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#desks-view .xd-connect-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#desks-view .xd-connect-note button { flex-shrink: 0; }
+#desks-view .hn-market-reference img { width: 24px; height: 24px; object-fit: contain; }
+#desks-view .hn-reference-price .xd-reference-value { font-size: clamp(16px,2.2vw,26px); }
+@media(max-width:800px) {
+  #desks-view .toolbar > *, #desks-view .feed-controls > *, #desks-view .hn-head > * { min-width: 0; }
+  #desks-view .wl-head-actions { gap: 6px; }
+  #desks-view .id-conversion-actions { width: 100%; }
+  #desks-view .id-conversion-actions .btn { padding-inline: 8px; }
+  #desks-view .wl-balance-actions .btn { min-height: 36px; }
+  #desks-view .hn-p2p-overview-top { flex-wrap: wrap; gap: 8px; }
+  #desks-view .toolbar .tabs { max-width: 100%; }
+  #desks-view .hn-stats strong, #desks-view .hn-p2p-total, #desks-view .portfolio-stats strong { overflow-wrap: anywhere; }
+}
+@media(max-width:480px) {
+  #desks-view .xd-assets-toolbar .asset-tabs, #desks-view .xd-assets-toolbar .actions { display: flex; width: 100%; }
+  #desks-view .xd-assets-toolbar .asset-tabs button, #desks-view .xd-assets-toolbar .actions button { flex: 1 1 auto; }
+  #desks-view .toolbar { display: flex; align-items: center; flex-wrap: wrap; }
+  #desks-view .toolbar > button { flex: 0 0 auto; min-width: max-content; }
+  #desks-view .toolbar .tabs { display: flex; width: 100%; flex: 1 0 100%; flex-wrap: nowrap; }
+  #desks-view .toolbar .tabs button { flex: 1 1 0; min-width: 0; padding-inline: 4px; white-space: nowrap; }
+  #desks-view .market-search { width: 100%; }
+  #desks-view .market-search input { width: 100%; }
+  #desks-view #feed-rows, #desks-view .my-assets-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #desks-view .hn-reference-floors { grid-template-columns: minmax(0,1fr); }
+  #desks-view .feed-controls { gap: 6px; }
+}
+#business-fields .xl-loan-limit { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 10px; }
+#business-fields .xl-loan-limit p { margin:0;color:#46627e;font-size:13px;line-height:1.6; }
+#business-fields .xl-loan-limit button { min-height:36px; }
+ .xl-firsto{max-width:850px}
+ .xl-firsto .firsto-source-tabs{margin-bottom:16px}
+ .firsto-miners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .firsto-miner{padding:20px;min-width:0}
+ .firsto-miner h3{margin:12px 0;font-size:19px}
+ .firsto-miner p{font-size:12px;line-height:1.7;color:var(--muted,#6b83aa)}
+ .firsto-price{font-size:20px;overflow-wrap:anywhere;color:#075de8}
+ .firsto-miner .btn{width:100%;margin-top:8px}
+ .firsto-more{min-height:44px;margin-top:16px;text-align:center;color:var(--muted,#6b83aa);font-size:13px}
+ .firsto-more p{margin:0 0 10px}
+ .xl-firsto .firsto-heading-actions{gap:8px;margin:0;flex-wrap:nowrap}
+ .xl-firsto .firsto-heading-actions .btn{padding:8px 12px}
+ .xl-firsto [hidden]{display:none!important}
+ @media(max-width:600px){.firsto-miners{grid-template-columns:1fr}.firsto-miner{padding:17px}.xl-firsto .dialog-top .btn{padding:8px 12px}}

@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-11-30T10:40:37.898Z",
+  "mode": "isolated-hardhat-196",
+  "publicTransactions": 0,
+  "rows": [
+    {
+      "family": "fab",
+      "symbol": "FAB-H",
+      "wholeAndShares": true,
+      "rewardPreserved": true,
+      "spotFilled": true,
+      "loanFundedAndRepaid": true,
+      "redeemed": true,
+      "finalSupply": "0"
+    },
+    {
+      "family": "rig",
+      "symbol": "X-BEM-H",
+      "wholeAndShares": true,
+      "rewardPreserved": true,
+      "spotFilled": true,
+      "loanFundedAndRepaid": true,
+      "redeemed": true,
+      "finalSupply": "0"
+    }
+  ]
+}

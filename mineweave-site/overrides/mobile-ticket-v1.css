@@ -1,0 +1,198 @@
+/* Mobile presentation only. Keep the existing order and wallet handlers. */
+@media (max-width: 600px) {
+  .mainnet-ui .hs-root .hs-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mainnet-ui .hs-root .hs-workspace > .hs-ticket {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    padding: 16px;
+  }
+
+  .mainnet-ui .hs-root .hs-workspace > .hs-book {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 16px;
+    border-right: 0;
+    border-top: 1px solid #edf1f9;
+  }
+
+  .mainnet-ui .hs-root .hs-workspace > .hs-chart {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 16px;
+    border-right: 0;
+  }
+
+  .mainnet-ui .hs-root .hs-market-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 10px 12px;
+    padding: 14px 16px;
+  }
+
+  .mainnet-ui .hs-root .hs-pair {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .mainnet-ui .hs-root .hs-pair > div > label,
+  .mainnet-ui .hs-root .hs-last small,
+  .mainnet-ui .hs-root .hs-last > span {
+    font-size: 12px;
+  }
+
+  .mainnet-ui .hs-root .hs-pair select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .mainnet-ui .hs-root .hs-icon {
+    grid-column: 2;
+    grid-row: 1;
+    width: 44px;
+    height: 44px;
+    margin-left: 0;
+  }
+
+  .mainnet-ui .hs-root .hs-last {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .mainnet-ui .hs-root .hs-last strong {
+    font-size: 20px;
+  }
+
+  .mainnet-ui .hs-root .hs-side button,
+  .mainnet-ui .hs-root .hs-types button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .mainnet-ui .hs-root .hs-field {
+    gap: 8px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  .mainnet-ui .hs-root .hs-quantity-label {
+    min-height: 40px;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mainnet-ui .hs-root .hs-quantity-label small {
+    font-size: 12px;
+  }
+
+  .mainnet-ui .hs-root .hs-input {
+    min-height: 48px;
+    padding: 0 12px;
+  }
+
+  .mainnet-ui .hs-root .hs-input input {
+    font-size: 16px !important;
+  }
+
+  .mainnet-ui .hs-root .hs-input > span {
+    font-size: 12px;
+  }
+
+  .mainnet-ui .hs-root .hs-percent {
+    gap: 8px;
+  }
+
+  .mainnet-ui .hs-root .hs-percent button {
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  .mainnet-ui .hs-root .hs-estimate,
+  .mainnet-ui .hs-root .hs-estimate strong,
+  .mainnet-ui .hs-root .hs-expiry,
+  .mainnet-ui .hs-root .hs-rest-note,
+  .mainnet-ui .hs-root .hs-gas,
+  .mainnet-ui .hs-root .hs-sign-note {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .mainnet-ui .hs-root .hs-expiry {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .mainnet-ui .hs-root .hs-expiry select {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 8px 28px 8px 12px;
+  }
+
+  .mainnet-ui .hs-root .hs-submit {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  .mainnet-ui .hs-root .hs-book-head,
+  .mainnet-ui .hs-root .hs-level,
+  .mainnet-ui .hs-root .hs-book-note,
+  .mainnet-ui .hs-root .hs-section-head > span,
+  .mainnet-ui .hs-root .hs-chart-caption {
+    font-size: 12px;
+  }
+
+  .mainnet-ui .hs-root .hs-section-head h2 {
+    font-size: 14px;
+  }
+
+  .mainnet-ui .hs-root .hs-level {
+    min-height: 40px;
+  }
+
+  .mainnet-ui .hs-root .hs-quantity-label .wl-convert-link {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .mainnet-ui .hs-root .wl-convert-link::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 1px solid #b5cef2;
+    border-radius: 50%;
+    background: #f3f8ff;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .mainnet-ui .hs-root .wl-convert-link::after {
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+  }
+
+  .mainnet-ui .hs-root .wl-convert-link span {
+    position: relative;
+    font-size: 11px;
+  }
+
+  .mainnet-ui .hs-root .wl-convert-link:hover::before {
+    background: #e9f2ff;
+    border-color: #81aae5;
+  }
+}

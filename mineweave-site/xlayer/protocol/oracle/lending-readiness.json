@@ -1,0 +1,31 @@
+{
+  "chainId": 196,
+  "debt": {"asset":"USD₮0","address":"0x779Ded0c9e1022225f8E0630b35a9b54bE713736","decimals":6},
+  "candidate": "XLayerTokenCollateralLending",
+  "constructor": ["collateralToken","configuration"],
+  "settlement": "direct collateral delivery; swapAdapter and maximumSlippageBps are zero",
+  "priceWrapperContracts": ["XLayerAdmissionPrice","XLayerRiskPrice"],
+  "deploymentPolicy": "../loan-deploy/token-market-reviews.json",
+  "configurationOrder": ["admissionOracle","riskOracle","swapAdapter","confirmationSeconds","maximumObservationGap","maximumSlippageBps","maximumBemPrincipal"],
+  "requiredABIs": {
+    "both": ["function bem() view returns(address)","function usdt() view returns(address)"],
+    "admissionOracle": ["function quote(uint256 amount) view returns(uint256 usdtValue,uint64 observedAt)"],
+    "riskOracle": ["function riskQuote(uint256 amount) view returns(uint256 minUsdt,uint256 maxUsdt,uint64 observedAt)"]
+  },
+  "protocol": {"initialPrincipalBps":6000,"partialWithdrawalBps":6500,"warningBps":8500,"deliveryBps":9500,"priceMaxAgeSeconds":300,"minimumRiskObservations":2},
+  "collaterals": {
+    "FAB":{"asset":"0x72F349B1Eee7833B26f8C81a8410775A4e231ed2","decimals":8,"signable":false,"admissionOracle":null,"riskOracle":null,"maximumBemPrincipal":null,"productionLoanQuote":null},
+    "FMM":{"asset":"0x5fdcd2c722df3e42702a2de13384fe02c32ceeee","decimals":18,"signable":false,"admissionOracle":null,"riskOracle":null,"maximumBemPrincipal":null,"productionLoanQuote":null},
+    "X-BEM":{"asset":"0x60e62Efa9405d6873C5deaBD4E6CC91c25363952","referenceInput":"XBemV3Source","referenceEvidence":"xbem-source-fresh-replay.json","decimals":8,"signable":false,"admissionOracle":null,"riskOracle":null,"maximumBemPrincipal":null,"productionLoanQuote":null}
+  },
+  "blockers": [
+    "Independently priced full routes to the actual debt asset",
+    "Reviewed, immutable, live, family-specific admission and risk oracle deployments",
+    "Evidence at the proposed lending exposure, including exit liquidity, maximum loss from price movement, FMM transfer tax and slippage",
+    "Per-market exposure cap and timing parameters supported by the measured depth. Direct delivery has zero swap slippage."
+  ],
+  "paidPriceRelayEnabled": false,
+  "freeRouteEvidence": "free-disjoint-2026-11-23.json",
+  "marketDepthEvidence": "free-route-exits-2026-11-23.json",
+  "sourceDiscovery": "sources-2026-11-23.json"
+}

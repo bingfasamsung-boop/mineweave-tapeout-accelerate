@@ -1,0 +1,220 @@
+--- a/fresh-v2/MinerShareExchangeV3.sol
++++ b/fresh-v2/MinerShareExchangeV3.sol
+@@ -25,8 +25,9 @@
+ /// @notice Constructor-created market of the fresh ledger. One immutable issuer; no arbitrary token input.
+ /// Failed direct payments remain credits of ORIGINAL recipients, never admin balances.
+-contract MinerShareExchangeV3 is ReentrancyGuard {
++contract FabShareExchange is ReentrancyGuard {
+     using SafeERC20 for IERC20;
+     ITradableMinerShares public immutable shares;
+-    IERC20 public immutable settlementBem;
++    IERC20 public constant settlementToken = IERC20(address(bytes20(hex"5fdcd2c722df3e42702a2de13384fe02c32ceeee")));
++    address public constant rewardToken = 0x72F349B1Eee7833B26f8C81a8410775A4e231ed2;
+     address public immutable treasury;
+     uint256 public constant PRIMARY_SELLER_BPS = 100;
+@@ -55,6 +56,6 @@
+     constructor(address shares_,address bem_,address treasury_) {
+         require(msg.sender==shares_&&bem_.code.length>0&&treasury_!=address(0)&&treasury_!=address(this),"LEDGER_CONSTRUCTOR_ONLY");
+-        shares=ITradableMinerShares(shares_);settlementBem=IERC20(bem_);treasury=treasury_;
+-        require(IERC20Metadata(bem_).decimals()==8,"WRONG_SETTLEMENT_BEM");
++        shares=ITradableMinerShares(shares_);treasury=treasury_;
++        require(block.chainid == 196 && bem_ == rewardToken && IERC20Metadata(bem_).decimals() == 8 && IERC20Metadata(address(settlementToken)).decimals() == 18, "FAB_FMM_BINDINGS");
+     }
+     uint256 public constant MAX_OPEN_ORDERS = 32;
+@@ -79,5 +80,5 @@
+     function pruneExpired(address seller,uint256 series) external nonReentrant {_prune(seller,series);}
+     function settlementVersion() external pure returns(uint256){return 2;}
+-    function allowedAsset(address asset) public view returns(bool){return asset==address(0)||asset==address(settlementBem);}
++    function allowedAsset(address asset) public view returns(bool){return asset==address(0)||asset==rewardToken||asset==address(settlementToken);}
+     function tradeable(uint256 id) public view returns(bool){
+         // Fail closed even if an external custody read reverts. This exact proof is
+@@ -86,7 +87,7 @@
+     }
+     function issuedAndBacked(uint256 id) external view returns(bool){
+-        if(id==0||shares.operationInProgress()||shares.market()!=address(this)||address(shares.bem())!=address(settlementBem)||shares.paused())return false;
++        if(id==0||shares.operationInProgress()||shares.market()!=address(this)||address(shares.bem())!=rewardToken||shares.paused())return false;
+         MinerRescueController rescue=shares.rescueController();VaultFactory factory=shares.factory();
+-        if(rescue.rescued(id)||address(rescue.factory())!=address(factory)||factory.ledger()!=address(shares)||factory.controller()!=address(rescue)||factory.bem()!=address(settlementBem)||factory.mining()!=address(shares.mining()))return false;
++        if(rescue.rescued(id)||address(rescue.factory())!=address(factory)||factory.ledger()!=address(shares)||factory.controller()!=address(rescue)||factory.bem()!=rewardToken||factory.mining()!=address(shares.mining()))return false;
+         (address collection,uint256 tokenId,uint256 total,,bool redeemed)=shares.seriesInfo(id);
+         if(collection==address(0)||total==0||total>shares.MAX_SHARES()||redeemed||shares.totalSupply(id)!=total)return false;
+@@ -96,5 +97,5 @@
+         if(vault==address(0)||!factory.created(vault))return false;
+         MinerVault v=MinerVault(vault);
+-        return v.ledger()==address(shares)&&v.controller()==address(rescue)&&v.factory()==address(factory)&&address(v.bem())==address(settlementBem)&&address(v.mining())==address(shares.mining())&&address(v.collection())==collection&&v.tokenId()==tokenId&&v.series()==id&&v.received()&&IERC721(collection).ownerOf(tokenId)==vault;
++        return v.ledger()==address(shares)&&v.controller()==address(rescue)&&v.factory()==address(factory)&&address(v.bem())==rewardToken&&address(v.mining())==address(shares.mining())&&address(v.collection())==collection&&v.tokenId()==tokenId&&v.series()==id&&v.received()&&IERC721(collection).ownerOf(tokenId)==vault;
+     }
+     function saleQuote(uint256 series,address seller,uint256 quantity,uint96 unitPrice) public view returns(Quote memory q){
+@@ -165,5 +166,5 @@
+         require(allowedAsset(asset),"ASSET_NOT_ALLOWED");
+         if(asset==address(0))require(msg.value==amount,"EXACT_NATIVE_PAYMENT");
+-        else{require(msg.value==0,"UNEXPECTED_NATIVE_VALUE");uint256 beforeBalance=settlementBem.balanceOf(address(this));settlementBem.safeTransferFrom(payer,address(this),amount);require(settlementBem.balanceOf(address(this))-beforeBalance==amount,"EXACT_BEM_PAYMENT");}
++        else{require(msg.value==0,"UNEXPECTED_NATIVE_VALUE");uint256 beforeBalance=IERC20(asset).balanceOf(address(this));IERC20(asset).safeTransferFrom(payer,address(this),amount);require(IERC20(asset).balanceOf(address(this))-beforeBalance==amount,"EXACT_TOKEN_PAYMENT");}
+         totalLiability[asset]+=amount;
+     }
+@@ -173,14 +174,14 @@
+         bool delivered;
+         if(asset==address(0)){(delivered,)=recipient.call{value:amount,gas:NATIVE_PAYOUT_GAS}("");}
+-        else{try this.deliverToken{gas:TOKEN_PAYOUT_GAS}(recipient,amount){delivered=true;}catch{}}
++        else{try this.deliverToken{gas:TOKEN_PAYOUT_GAS}(asset,recipient,amount){delivered=true;}catch{}}
+         if(delivered){credit[asset][recipient]-=amount;totalLiability[asset]-=amount;}
+         emit SettlementPayment(kind,refId,recipient,asset,amount,delivered);
+     }
+     /// @notice Self-call rollback prevents tax/partial/false transfers being paid twice.
+-    function deliverToken(address recipient,uint256 amount) external{
++    function deliverToken(address asset,address recipient,uint256 amount) external{
+         require(msg.sender==address(this)&&recipient!=address(0)&&recipient!=address(this),"SELF_ONLY");
+-        uint256 beforeRecipient=settlementBem.balanceOf(recipient);uint256 beforeOwn=settlementBem.balanceOf(address(this));
+-        settlementBem.safeTransfer(recipient,amount);
+-        require(settlementBem.balanceOf(recipient)-beforeRecipient==amount&&beforeOwn-settlementBem.balanceOf(address(this))==amount,"EXACT_BEM_PAYOUT");
++        uint256 beforeRecipient=IERC20(asset).balanceOf(recipient);uint256 beforeOwn=IERC20(asset).balanceOf(address(this));
++        IERC20(asset).safeTransfer(recipient,amount);
++        require(IERC20(asset).balanceOf(recipient)-beforeRecipient==amount&&beforeOwn-IERC20(asset).balanceOf(address(this))==amount,"EXACT_TOKEN_PAYOUT");
+     }
+     function withdrawCredit(address asset,address recipient) external nonReentrant{
+@@ -188,5 +189,5 @@
+         credit[asset][msg.sender]=0;totalLiability[asset]-=amount;
+         if(asset==address(0)){(bool ok,)=recipient.call{value:amount}("");require(ok,"RECIPIENT_REJECTED");}
+-        else{uint256 beforeRecipient=settlementBem.balanceOf(recipient);uint256 beforeOwn=settlementBem.balanceOf(address(this));settlementBem.safeTransfer(recipient,amount);require(settlementBem.balanceOf(recipient)-beforeRecipient==amount&&beforeOwn-settlementBem.balanceOf(address(this))==amount,"EXACT_BEM_WITHDRAWAL");}
++        else{uint256 beforeRecipient=IERC20(asset).balanceOf(recipient);uint256 beforeOwn=IERC20(asset).balanceOf(address(this));IERC20(asset).safeTransfer(recipient,amount);require(IERC20(asset).balanceOf(recipient)-beforeRecipient==amount&&beforeOwn-IERC20(asset).balanceOf(address(this))==amount,"EXACT_TOKEN_WITHDRAWAL");}
+         emit CreditWithdrawn(asset,msg.sender,recipient,amount);
+     }
+--- a/fresh-v2/MinerSharesV2.sol
++++ b/fresh-v2/MinerSharesV2.sol
+@@ -11,8 +11,8 @@
+ import "./MinerShareExchangeV3.sol";
+ 
+-interface IStrictMinerMarket { function shares() external view returns(address); function settlementBem() external view returns(address); function marketVersion() external pure returns(uint256); function hasOpenSellOrders(address seller,uint256 series) external view returns(bool); }
++interface IStrictMinerMarket { function shares() external view returns(address); function marketVersion() external pure returns(uint256); function hasOpenSellOrders(address seller,uint256 series) external view returns(bool); }
+ 
+ /// @notice Fresh immutable ledger. Both redemption entry points enforce the one-time bound market.
+-contract MinerSharesV2 is ERC1155Supply, ReentrancyGuard {
++contract FabMinerShares is ERC1155Supply, ReentrancyGuard {
+     error AllSharesRequired();
+     error BadOwner();
+@@ -92,8 +92,8 @@
+     event EmergencyBemCredited(uint256 indexed series,address indexed recoverySafe,uint256 amount);
+     constructor(address platform_, address bem_, address mining_, address factory_, address rescue_) ERC1155("tapeflow-local://miner/{id}") {
+-        if(!(platform_!=address(0)&&IERC20Metadata(bem_).decimals()==8&&mining_.code.length>0&&factory_.code.length>0&&rescue_.code.length>0)) revert InvalidSystemConfig();
++        if(!(platform_!=address(0)&&bem_==0x72F349B1Eee7833B26f8C81a8410775A4e231ed2&&IERC20Metadata(bem_).decimals()==8&&mining_.code.length>0&&factory_.code.length>0&&rescue_.code.length>0)) revert InvalidSystemConfig();
+         platform = platform_; bem = IERC20(bem_); mining = IMiningSource(mining_); factory = VaultFactory(factory_); rescueController = MinerRescueController(rescue_);
+         certificateMetadata=new MinerCertificateMetadata();
+-        market=address(new MinerShareExchangeV3(address(this),bem_,platform_));
++        market=address(new FabShareExchange(address(this),bem_,platform_));
+         emit MarketBound(market);
+     }
+--- a/contracts/MinerCertificateMetadata.sol
++++ b/contracts/MinerCertificateMetadata.sol
+@@ -8,9 +8,8 @@
+     using Strings for uint256;
+     function render(uint256 id,address collection,uint256 tokenId,uint256 total) external view returns(string memory) {
+-        bool xlayer=block.chainid==31338||block.chainid==196;
+         string memory mode=block.chainid==31337||block.chainid==31338 ? "LOCAL TEST ASSET" : "MINER SHARE CERTIFICATE";
+-        string memory svg=string.concat('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="720" viewBox="0 0 600 720"><rect width="600" height="720" rx="36" fill="#f1f7ff"/><rect x="32" y="32" width="536" height="656" rx="28" fill="white" stroke="#ccdefa"/><rect x="180" y="115" width="240" height="240" rx="42" fill="#146bfa"/><path d="M232 179h136v35h-48v94h-40v-94h-48z" fill="white"/><g font-family="Arial,sans-serif" text-anchor="middle" fill="#09213d"><text x="300" y="420" font-size="32" font-weight="700">',xlayer?'TapeFlow X':'TapeFlow','</text><text x="300" y="462" font-size="18">',xlayer?'Rig rights #':'Miner #',tokenId.toString(),'</text><text x="300" y="509" font-size="28" font-weight="700">1 / ',total.toString(),'</text><text x="300" y="548" font-size="16">Certificate #',id.toString(),'</text><text x="300" y="599" font-size="12" fill="#6083b5">',mode,'</text><text x="300" y="625" font-size="12" fill="#6083b5">CURRENT HOLDERS RECEIVE UNALLOCATED BEM</text><text x="300" y="650" font-size="12" fill="#6083b5">CHAIN ',block.chainid.toString(),'</text></g></svg>');
++        string memory svg=string.concat('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="720" viewBox="0 0 600 720"><rect width="600" height="720" rx="36" fill="#f1f7ff"/><rect x="32" y="32" width="536" height="656" rx="28" fill="white" stroke="#ccdefa"/><rect x="180" y="115" width="240" height="240" rx="42" fill="#146bfa"/><path d="M232 179h136v35h-48v94h-40v-94h-48z" fill="white"/><g font-family="Arial,sans-serif" text-anchor="middle" fill="#09213d"><text x="300" y="420" font-size="32" font-weight="700">','MineWeave','</text><text x="300" y="462" font-size="18">','FAB Miner #',tokenId.toString(),'</text><text x="300" y="509" font-size="28" font-weight="700">1 / ',total.toString(),'</text><text x="300" y="548" font-size="16">Certificate #',id.toString(),'</text><text x="300" y="599" font-size="12" fill="#6083b5">',mode,'</text><text x="300" y="625" font-size="12" fill="#6083b5">CURRENT HOLDERS RECEIVE UNALLOCATED FAB</text><text x="300" y="650" font-size="12" fill="#6083b5">CHAIN ',block.chainid.toString(),'</text></g></svg>');
+         string memory attributes=string.concat('[{"trait_type":"Chain ID","value":',block.chainid.toString(),'}, {"trait_type":"Miner ID","value":',tokenId.toString(),'}, {"trait_type":"Fixed shares","value":',total.toString(),'}, {"trait_type":"Underlying collection","value":"',Strings.toHexString(uint160(collection),20),'"}, {"trait_type":"Unit ownership","value":"1/',total.toString(),'"}]');
+-        return string.concat('data:application/json;base64,',Base64.encode(bytes(string.concat('{"name":"TapeFlow Miner #',tokenId.toString(),' Share","description":"Fixed ownership shares of one custodied miner. Unallocated BEM follows shares; payout uses current holders. Platform has emergency NFT transfer authority. No guaranteed returns. ',mode,'.","image":"data:image/svg+xml;base64,',Base64.encode(bytes(svg)),'","attributes":',attributes,'}'))));
++        return string.concat('data:application/json;base64,',Base64.encode(bytes(string.concat('{"name":"MineWeave FAB Miner #',tokenId.toString(),' Share","description":"Fixed ownership shares of one custodied miner. Unallocated FAB follows shares; payout uses current holders. Platform has emergency NFT transfer authority. No guaranteed returns. ',mode,'.","image":"data:image/svg+xml;base64,',Base64.encode(bytes(svg)),'","attributes":',attributes,'}'))));
+     }
+ }
+--- a/spot-exchange/HSpotMarket.sol
++++ b/spot-exchange/HSpotMarket.sol
+@@ -18,5 +18,5 @@
+ /// finite quote budget. Any caller may match only already-authorized crossed orders.
+ /// No administrator, upgrade, source setter, arbitrary call, mint or rescue authority.
+-contract HSpotMarket is ReentrancyGuard {
++contract FabHSpotMarket is ReentrancyGuard {
+     using SafeERC20 for IERC20;
+     uint256 public constant UNIT = 1e18;
+@@ -29,5 +29,5 @@
+     uint256 public constant MAX_READ = 64;
+     ISpotH public immutable h;
+-    address public immutable bem;
++    address public constant quoteToken = address(bytes20(hex"5fdcd2c722df3e42702a2de13384fe02c32ceeee"));
+     address public immutable treasury;
+ 
+@@ -85,8 +85,8 @@
+     constructor(address h_, address treasury_) {
+         require(h_.code.length > 0 && treasury_ != address(0), "BAD_CONFIGURATION");
+-        h = ISpotH(h_); bem = ISpotH(h_).bem(); treasury = treasury_;
+-        require(ISpotH(h_).decimals() == 18 && bem.code.length > 0 && IERC20Metadata(bem).decimals() == 8, "TOKEN_DECIMALS");
+-    }
+-    function _asset(address asset) private view { if (asset != address(0) && asset != bem) revert BadAsset(); }
++        h = ISpotH(h_); treasury = treasury_;
++        require(ISpotH(h_).decimals() == 18 && block.chainid == 196 && h.bem() == 0x72F349B1Eee7833B26f8C81a8410775A4e231ed2 && IERC20Metadata(quoteToken).decimals() == 18, "TOKEN_DECIMALS");
++    }
++    function _asset(address asset) private view { if (asset != address(0) && asset != 0x72F349B1Eee7833B26f8C81a8410775A4e231ed2 && asset != quoteToken) revert BadAsset(); }
+     function _live(uint256 epoch) private view {
+         if (h.paused()) revert PoolPaused();
+--- a/lending-direct/DirectPolicyP2PLending.sol
++++ b/lending-direct/DirectPolicyP2PLending.sol
+@@ -55,5 +55,5 @@
+ error CREDIT_TOKEN();
+ error NO_FUNDED_CREDIT();
+-interface ILegacyBemExposure { function activeBemPrincipal() external view returns (uint256); }
++interface IFmmFarmRewards { function claim() external; }
+ error SETTLEMENT_TOKEN_ONLY();
+ 
+@@ -101,4 +101,16 @@
+         _send(borrower, amount);
+     }
++    /// FAB accrued to this individual FMM collateral vault follows its original borrower.
++    function collectFmmFarmFab() external nonReentrant returns (uint256 amount) {
++        if (msg.sender != borrower || address(collateral) != address(bytes20(hex"5fdcd2c722df3e42702a2de13384fe02c32ceeee"))) revert BAD_RECIPIENT();
++        IERC20 fab = IERC20(0x72F349B1Eee7833B26f8C81a8410775A4e231ed2);
++        IFmmFarmRewards rewards = IFmmFarmRewards(0x60237d39e8A753719a09D3b36E57ee5A97399Cb7);
++        try rewards.claim() {} catch { if (fab.balanceOf(address(this)) == 0) revert NO_FUNDED_CREDIT(); }
++        amount = fab.balanceOf(address(this));
++        if (amount == 0) revert NO_FUNDED_CREDIT();
++        uint256 beforeRecipient = fab.balanceOf(borrower);
++        fab.safeTransfer(borrower, amount);
++        if (fab.balanceOf(borrower) - beforeRecipient != amount) revert EXACT_PAYMENT();
++    }
+     function claimHistoricalRewards(uint256[] calldata ids) external nonReentrant returns (uint256) {
+         if (!(address(collateral) == address(h) && borrower != address(0))) revert H_ONLY();
+@@ -110,6 +122,6 @@
+ /// Risk timer proves bounded repeated valid observations, not an observation of every instant.
+ /// Oracle manipulation capacity, final timings, real swap and final H custody still need acceptance.
+-contract DirectPolicyP2PLending is ReentrancyGuard {
+-    address private immutable legacyLending;
++contract FabPolicyP2PLending is ReentrancyGuard {
++    // Deploy a distinct instance for each collateral token and price feed.
+     using SafeERC20 for IERC20;
+     error InvalidTerms();
+@@ -199,12 +211,12 @@
+     event Withdrawn(address indexed user, address indexed token, address recipient, uint256 amount);
+ 
+-    constructor(address h_, address usdt_, Configuration memory config, address legacy_) {
+-        if (!(legacy_.code.length > 0 || block.chainid == 31337 && legacy_ == address(0))) revert TOKEN_BINDINGS();
+-        if (block.chainid == 56 && legacy_ != 0x48dd7012b8DFB8040650b315bFD18431f98B0F30) revert TOKEN_BINDINGS();
+-        legacyLending = legacy_;
++    constructor(address h_, address usdt_, Configuration memory config, address collateral_) {
++        if (block.chainid != 196 || usdt_ != 0x779Ded0c9e1022225f8E0630b35a9b54bE713736) revert TOKEN_BINDINGS();
++        if (collateral_ != 0x72F349B1Eee7833B26f8C81a8410775A4e231ed2 && collateral_ != address(bytes20(hex"5fdcd2c722df3e42702a2de13384fe02c32ceeee"))) revert TOKEN_BINDINGS();
++        if (ILoanH(h_).bem() != 0x72F349B1Eee7833B26f8C81a8410775A4e231ed2) revert TOKEN_BINDINGS();
+         if (!(h_.code.length > 0 && usdt_.code.length > 0)) revert TOKEN_BINDINGS();
+-        h = ILoanH(h_); bem = IERC20(ILoanH(h_).bem()); usdt = IERC20(usdt_);
++        h = ILoanH(h_); bem = IERC20(collateral_); usdt = IERC20(usdt_);
+         if (!(address(bem) != h_ && address(bem) != usdt_ && h_ != usdt_)) revert DISTINCT_TOKENS();
+-        if (!(IERC20Metadata(h_).decimals() == 18 && IERC20Metadata(address(bem)).decimals() == 8 && IERC20Metadata(usdt_).decimals() == 18)) revert TOKEN_DECIMALS();
++        if (!(IERC20Metadata(h_).decimals() == 18 && IERC20Metadata(collateral_).decimals() == (collateral_ == 0x72F349B1Eee7833B26f8C81a8410775A4e231ed2 ? 8 : 18) && IERC20Metadata(usdt_).decimals() == 6)) revert TOKEN_DECIMALS();
+         if (!(config.confirmationSeconds > 0 && config.maximumObservationGap > 0 && config.maximumObservationGap <= config.confirmationSeconds)) revert RISK_TIMINGS();
+         if (!(config.maximumSlippageBps > 0 && config.maximumSlippageBps < 10000 && config.maximumBemPrincipal > 0)) revert CAPACITY_AND_SLIPPAGE();
+@@ -306,5 +318,5 @@
+         if (item.terms.collateralToken == address(bem)) {
+             activeBemPrincipal += item.terms.principal;
+-            if (activeBemPrincipal + (legacyLending == address(0) ? 0 : ILegacyBemExposure(legacyLending).activeBemPrincipal()) > maximumBemPrincipal) revert BemExposureLimit();
++            if (activeBemPrincipal > maximumBemPrincipal) revert BemExposureLimit();
+         }
+         item.lender = lender; item.originalDueAt = uint64(block.timestamp + item.terms.duration);
+@@ -486,7 +498,7 @@
+ /// No signing, settlement, mutable policy, price fallback or custody authority.
+ contract DirectPolicyP2PRiskLens {
+-    function riskStatus(DirectPolicyP2PLending target, uint256 id) external view returns (bool warning, bool danger, bool confirmationReady, uint256 minimumValue, uint256 maximumValue) {
+-        DirectPolicyP2PLending.Loan memory item = target.loan(id);
+-        if (!(item.status == DirectPolicyP2PLending.Status.Active && item.terms.collateralToken == address(target.bem()))) revert ACTIVE_BEM_ONLY();
++    function riskStatus(FabPolicyP2PLending target, uint256 id) external view returns (bool warning, bool danger, bool confirmationReady, uint256 minimumValue, uint256 maximumValue) {
++        FabPolicyP2PLending.Loan memory item = target.loan(id);
++        if (!(item.status == FabPolicyP2PLending.Status.Active && item.terms.collateralToken == address(target.bem()))) revert ACTIVE_BEM_ONLY();
+         (minimumValue, maximumValue) = target.riskValues(target.collateralNow(id));
+         warning = minimumValue <= Math.mulDiv(item.terms.principal, 10000, 8500);

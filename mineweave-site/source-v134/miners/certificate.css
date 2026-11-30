@@ -1,0 +1,5 @@
+.certificate-preview{display:flex;justify-content:center;margin:10px 0 20px}.certificate-preview img{width:235px;max-width:80%;border-radius:18px;box-shadow:0 6px 24px #12376312}
+@media(max-width:540px){.wallet>div{flex-direction:column;gap:2px}.wallet>div span{overflow-wrap:anywhere}.header-controls{gap:6px}.local-chip{white-space:normal;max-width:80px;text-align:center}}
+.bridge-status{margin:12px 0;color:var(--muted);font-size:11px;line-height:1.6;padding:10px;background:#f3f7fc;border-radius:10px}
+.note{font-size:12px}.data-row{font-size:12px}.mini-proof{font-size:11px}.btn{min-height:44px}
+@media(max-width:540px){.header-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(140px,auto)}.header-controls .local-chip{display:none}.actor-picker select{min-width:0;width:100%}.wallet{min-width:140px}.brand #brand-name{font-size:22px}}

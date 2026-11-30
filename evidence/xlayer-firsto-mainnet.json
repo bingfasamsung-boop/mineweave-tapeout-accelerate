@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-24T00:35:27.323Z",
+  "chainId": 196,
+  "source": "Firsto",
+  "family": "fab",
+  "addresses": {
+    "firstoBook": {
+      "address": "0x2aD2b82bF766b569A8352b69fCaAa52fd4c785C3",
+      "runtimeHash": "0xcf6f921a8a210549ae9319707d8ee050a471ceadc7f8c14ee9b55df104a32de0"
+    },
+    "firstoCampaigns": {
+      "address": "0xC27b157d5433e6b98188D7459aE00b97deAc4348",
+      "runtimeHash": "0xc4e0452e45c695364735b4fa0fe223d70122a254a366950c961e680ed6ab0905"
+    }
+  },
+  "receipts": [
+    {
+      "step": "firstoBook",
+      "block": 76711188,
+      "address": "0x2aD2b82bF766b569A8352b69fCaAa52fd4c785C3",
+      "txHash": "0x7a29a8588b722a5340eb760b438e1f19afab382b961376a682c1f5d4aab205c3"
+    },
+    {
+      "step": "firstoCampaigns",
+      "block": 76711325,
+      "address": "0xC27b157d5433e6b98188D7459aE00b97deAc4348",
+      "txHash": "0x9a6e9c64d2e52ca09bcdd2bae097ab459240a50cf79a42b979850d897365f38e"
+    }
+  ],
+  "foundation": {
+    "shares": {
+      "address": "0xFc37c5fF4d75A191Fb76A2f18a51E799CC0951d5",
+      "runtimeHash": "0x4c71b49f77126adf4d7df776c73d239af63d35d82e5aa58bf385a4b8f38340bf"
+    },
+    "factory": {
+      "address": "0xf84dc59927b25Cc1A5CDEF51398DFC95ce4153ac",
+      "runtimeHash": "0x6bcc94c899c41509f62cefd48df8777d279475463b08be9e241bb64d21bd3ba7"
+    },
+    "adapter": {
+      "address": "0x25844970632c683c8B561f34c01e35d03eF6347A",
+      "runtimeHash": "0x6efa35b4dd84cc5fda21e1ca26d6ba7846e6a7d93fa6f06d1d75d30a8a74b8ba"
+    }
+  },
+  "publicDeployments": 2,
+  "customerPurchases": 0
+}

@@ -1,0 +1,26 @@
+{
+  "name": "mineweave-tapeout-accelerate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fractional mining ownership for the TapeOut ecosystem on X Layer",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node mineweave-site/scripts/build.cjs",
+    "test": "node --test --test-concurrency=1 mineweave-site/scripts/*.test.cjs",
+    "test:contracts": "node mineweave-site/xlayer/protocol/named-h/test.cjs",
+    "test:firsto": "node mineweave-site/xlayer/protocol/firsto/verify-local.cjs",
+    "compile:fab": "node mineweave-site/xlayer/protocol/build.cjs fab",
+    "compile:rig": "node mineweave-site/xlayer/protocol/build.cjs rig",
+    "compile:named:fab": "node mineweave-site/xlayer/protocol/named-h/build.cjs fab",
+    "compile:named:rig": "node mineweave-site/xlayer/protocol/named-h/build.cjs rig",
+    "serve": "node scripts/serve.cjs"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.0.2",
+    "ethers": "6.13.4",
+    "hardhat": "2.22.17",
+    "solc": "0.8.26"
+  }
+}

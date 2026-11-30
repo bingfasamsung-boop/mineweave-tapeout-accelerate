@@ -1,0 +1,23 @@
+(function(global){
+ 'use strict';
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function mount({form,api,current}){
+  const initial=current(),account=initial.account,box=form.ownerDocument.createElement('section');box.className='hn-owned-picker';box.setAttribute('aria-label','本钱包可用抵押物');form.querySelector('[name=collateral]').closest('.hn-dialog-grid').after(box);let serial=0,items=new Map(),running=false,complete=false,lastKind,selected;
+  const manual=form.ownerDocument.createElement('details'),summary=form.ownerDocument.createElement('summary'),fields=form.elements.tokenId.closest('.hn-dialog-grid');manual.className='hn-manual-asset';summary.textContent='手动填写 / 查看资产编号';fields.before(manual);manual.append(summary,fields);
+  form.addEventListener('invalid',e=>{if(manual.contains(e.target))manual.open=true;},true);
+  const live=()=>form.isConnected&&form.closest('dialog')?.open&&current().chain===56&&current().walletVersion===initial.walletVersion&&String(current().account).toLowerCase()===String(account).toLowerCase();
+  function paint(note=''){
+   box.innerHTML='<div class="hn-owned-top"><strong>从本钱包选择</strong><button type="button" data-mc-reload '+(running?'disabled':'')+'>刷新资产</button></div><p role="status">'+esc(note|| (running?'正在查找，先找到的先显示…':complete?(items.size?'已列出本钱包资产，点选即可。':'本轮未发现可用资产，可刷新或手动核验。'):'查找尚未完成，不代表没有资产。'))+'</p><div class="hn-owned-list">'+[...items.values()].map((r,i)=>'<button type="button" data-mc-pick="'+i+'" '+(!r.eligible?'disabled':'')+'>'+ (global.TapeFlowUI?.icon(r.collection==='shares'?'shares':'miner')||'')+'<span>'+esc(r.label)+(r.reason?'<small>'+esc(r.reason)+'</small>':'')+'</span></button>').join('')+'</div>'+(!running&&!complete?'<button type="button" class="btn secondary" data-mc-more>继续查找</button>':'');
+  }
+  async function load(reset=false){
+   const kind=form.elements.collateral.value,ticket=++serial;if(lastKind&&kind!==lastKind){form.elements.tokenId.value='';form.elements.quantity.value=kind==='MINER'?'1':'';form.elements.quantity.setCustomValidity('');selected=null;form.querySelector('.hn-collateral-estimate').textContent='';}reset=reset||kind!==lastKind;if(reset)items=new Map();lastKind=kind;complete=false;box.hidden=manual.hidden=!['MINER','SHARES'].includes(kind);if(box.hidden)return;running=true;paint();
+   try{for(let round=0;round<6;round++){const q=await api('/api/miner-collateral/app/owned-assets?'+new URLSearchParams({account,kind,...(reset&&round===0?{reset:'1'}:{})}));if(!live()||ticket!==serial)return;if(q.chainId!==56||q.kind!==kind||String(q.account).toLowerCase()!==String(account).toLowerCase()||!Array.isArray(q.rows))throw Error('资产与当前钱包不一致，请刷新。');if(q.replaceRows)items.clear();for(const key of q.checkedKeys||[])items.delete(key);for(const r of q.rows)items.set(r.collection+':'+r.tokenId,r);complete=q.complete===true;paint();if(complete)break;}}
+   catch{if(live()&&ticket===serial){running=false;paint('资产读取暂不可用，不代表没有资产。可重试或手动填写。');return;}}
+   if(live()&&ticket===serial){running=false;paint();}
+  }
+  box.addEventListener('click',e=>{if(form.closest('.hn-shell')?.getAttribute('aria-busy')==='true')return;const pick=e.target.closest('[data-mc-pick]');if(pick){if(pick.disabled||!live())return;const r=[...items.values()][Number(pick.dataset.mcPick)];if(!r?.eligible)return;const f=form.elements;if(r.collection!=='shares')f.collection.value=r.collection;f.tokenId.value=r.tokenId;f.quantity.value=r.quantity;selected=r;for(const el of [f.collection,f.tokenId,f.quantity])el.dispatchEvent(new Event('input',{bubbles:true}));manual.open=false;form.querySelector('.hn-collateral-estimate').textContent='';for(const b of box.querySelectorAll('[data-mc-pick]'))b.setAttribute('aria-pressed',String(b===pick));}else if(e.target.closest('[data-mc-reload]'))void load(true);else if(e.target.closest('[data-mc-more]'))void load();});
+  form.addEventListener('input',()=>{const f=form.elements,q=f.quantity;form.querySelector('.hn-collateral-estimate').textContent='';q.setCustomValidity('');if(!selected||f.tokenId.value!==selected.tokenId||selected.collection!=='shares'&&f.collection.value!==selected.collection)return;if(!/^[1-9]\d*$/.test(q.value)||BigInt(q.value)>BigInt(selected.quantity))q.setCustomValidity('抵押份数请填写 1 到 '+selected.quantity+' 之间的整数。');});
+  form.elements.collateral.addEventListener('change',()=>{void load();});void load();
+ }
+ const exported={mount};if(typeof module==='object'&&module.exports)module.exports=exported;else global.MinerCollateralPicker=Object.freeze(exported);
+})(typeof globalThis==='object'?globalThis:this);
